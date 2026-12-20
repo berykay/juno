@@ -1,50 +1,374 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Juno — Destek / Support</title><style>:root{--bg:#fff;--fg:#1d1b2e;--mute:#5f5d75;--acc:#5649b8;--line:#e6e4f0}
-@media (prefers-color-scheme:dark){:root{--bg:#121019;--fg:#ecebf5;--mute:#a7a4bd;--acc:#a79cff;--line:#2a2738}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:28px;margin:0 0 8px}h2{font-size:21px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:24px 0 4px}a{color:var(--acc)}p,li{color:var(--fg)}
-nav{display:flex;gap:16px;margin-bottom:24px;font-size:15px}.mute{color:var(--mute)}</style></head><body><main>
-<nav><a href="index.html">Juno</a><a href="privacy.html">Gizlilik · Privacy</a><a href="support.html">Destek · Support</a></nav>
-<h1>Juno destek / Support</h1>
-<h2>Türkçe</h2>
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0b0e20">
+<meta name="description" content="Juno Moneta — Aboneliklerini bil. Ödemelerini kaçırma. / Know your subscriptions. Never miss a payment.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23101329'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23F2C568'/%3E%3Cpath d='M35 22v13c0 4-2.6 6.5-6 6.5-2.3 0-4-.9-5-2.6' fill='none' stroke='%23101329' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Juno — Destek / Support</title><style>
+:root{
+  --bg:#0b0e20;--bg2:#11142c;--surface:#161936;--surface2:#1e2046;--glass:rgba(26,28,64,.62);
+  --line:rgba(167,160,255,.15);--line2:rgba(242,197,104,.34);
+  --fg:#f2f1fb;--mute:#a6a4c7;--link:#c4bcff;--btn:#6758df;--btn2:#5143c4;--btn-fg:#fff;
+  --gold:#F2C568;--gold2:#f8dc98;--gold-fg:#111329;--teal:#6BD6C5;--bronze:#E3A97B;--green:#5ad897;--orange:#ffaa54;
+  --shadow:0 28px 70px rgba(0,0,0,.48);--card-shadow:0 12px 34px rgba(0,0,0,.28);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark light;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f7f6fd;--bg2:#eeecfa;--surface:#ffffff;--surface2:#f3f1fc;--glass:rgba(255,255,255,.82);
+  --line:rgba(57,53,117,.14);--line2:rgba(85,70,201,.32);
+  --fg:#151436;--mute:#55537a;--link:#4c3fc0;--btn:#5546c9;--btn2:#4335b0;
+  --shadow:0 26px 65px rgba(23,23,53,.14);--card-shadow:0 10px 28px rgba(23,23,53,.08);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--gold-fg);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+html[data-l="tr"] [lang="en"],html[data-l="en"] [lang="tr"]{display:none!important}
+html[data-l] .sep,html[data-l] .langlabel{display:none}
+
+/* Header */
+.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px;flex-shrink:0}
+.brand small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(242,197,104,.12);border:1px solid rgba(242,197,104,.28);padding:2px 8px;border-radius:999px}
+@media (prefers-color-scheme:light){.brand small{color:#7a5400;background:rgba(242,197,104,.26);border-color:rgba(122,84,0,.22)}}
+.nav{display:flex;gap:4px 20px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.nav a{color:var(--mute);text-decoration:none;padding:6px 2px;transition:color .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--fg)}
+.lang{display:none;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px}
+.js .lang{display:inline-flex}
+.lang button{font:600 12px var(--font);background:none;color:var(--mute);border:0;border-radius:999px;padding:5px 12px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--btn);color:var(--btn-fg)}
+
+/* Reading pages */
+main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
+.doc h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
+.doc h2{font-size:22px;margin:44px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.doc h3{font-size:17px;margin:28px 0 6px}
+.doc p,.doc li{color:var(--fg)}
+.doc ul,.doc ol{padding-left:22px}
+.doc li{margin:5px 0}
+.doc code{font:.9em var(--mono);background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.doc strong{color:var(--gold)}
+@media (prefers-color-scheme:light){.doc strong{color:#3c2fa6}}
+
+/* Hero */
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(920px 520px at 82% 10%,rgba(103,88,223,.38),transparent 68%),
+  radial-gradient(640px 420px at 14% 92%,rgba(242,197,104,.16),transparent 66%),
+  linear-gradient(170deg,#0a0d1f 0%,#151738 55%,#1d1b47 100%);
+  color:#f3f2fc;border-bottom:1px solid rgba(242,197,104,.14)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(1.5px 1.5px at 12% 24%,#f8dc98 99%,transparent),
+  radial-gradient(1.2px 1.2px at 28% 72%,#c8c2ff 99%,transparent),
+  radial-gradient(1.5px 1.5px at 46% 18%,#fff 99%,transparent),
+  radial-gradient(1.3px 1.3px at 74% 26%,#f2c568 99%,transparent),
+  radial-gradient(1px 1px at 88% 66%,#b9b0ff 99%,transparent),
+  radial-gradient(1.4px 1.4px at 64% 84%,#f8dc98 99%,transparent)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding-top:68px;padding-bottom:76px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:999px;background:rgba(242,197,104,.12);border:1px solid rgba(242,197,104,.32);color:var(--gold2);font-size:13px;font-weight:600;margin-bottom:20px}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(242,197,104,.65);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,197,104,.6)}70%{box-shadow:0 0 0 10px rgba(242,197,104,0)}100%{box-shadow:0 0 0 0 rgba(242,197,104,0)}}
+.hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#f8dc98,#F2C568 52%,#e4a94d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;line-height:1.58;color:#ccc9e8;max-width:34em;margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.cta-primary{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#F8DC98,#E6B24E);color:#12132b;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 30px rgba(242,197,104,.24);transition:transform .2s,box-shadow .2s}
+.cta-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(242,197,104,.34)}
+.cta-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f2f1fb;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,border-color .2s}
+.cta-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(242,197,104,.45)}
+.platforms{display:flex;flex-wrap:wrap;gap:8px}
+.plat{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#d6d4ef;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+
+/* Interactive Hero Phone */
+.stage{position:relative;display:flex;justify-content:center;align-items:center}
+.orbit-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(103,88,223,.32),transparent 68%);filter:blur(18px);pointer-events:none}
+.orbit-ring{position:absolute;width:390px;height:146px;border:1.5px solid rgba(242,197,104,.28);border-radius:50%;transform:rotate(-22deg);pointer-events:none}
+.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);right:14%;top:26%;animation:float 5.5s ease-in-out infinite}
+.device{position:relative;width:min(332px,90vw);background:#0c0f22;border:2px solid rgba(185,176,255,.28);border-radius:42px;padding:12px;box-shadow:0 36px 80px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.14);color:#f3f2fc}
+.screen{background:#11142b;border-radius:32px;padding:14px 14px 16px;overflow:hidden}
+.notch{width:84px;height:20px;border-radius:12px;background:#05060f;margin:0 auto 12px}
+.m-hero{position:relative;overflow:hidden;border-radius:20px;padding:15px;background:linear-gradient(135deg,#171735,#393575);border:1px solid rgba(242,197,104,.22);margin-bottom:11px}
+.m-hero::after{content:"";position:absolute;width:140px;height:56px;border:1px solid rgba(242,197,104,.25);border-radius:50%;transform:rotate(-24deg);right:-38px;top:-8px;pointer-events:none}
+.m-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.76);margin-bottom:4px}
+.m-brand{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff}
+.m-brand svg{width:18px;height:18px}
+.m-amt{font-size:28px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:2px 0 8px;color:#fff}
+.m-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.m-chip{border:0;border-radius:999px;padding:4px 10px;font:700 11px var(--font);cursor:pointer;background:rgba(255,255,255,.15);color:#fff;transition:background .18s,color .18s}
+.m-chip[aria-pressed="true"]{background:var(--gold);color:#12132b}
+.m-tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.m-tile{background:rgba(255,255,255,.11);border-radius:11px;padding:7px 9px}
+.m-tile small{display:block;font-size:10px;color:rgba(255,255,255,.72)}
+.m-tile b{font-size:13px;font-variant-numeric:tabular-nums}
+.m-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);margin:0 auto 10px;max-width:210px}
+.m-switch button{border:0;border-radius:999px;padding:6px 10px;font:600 12px var(--font);background:transparent;color:#b2afd4;cursor:pointer;transition:background .2s,color .2s}
+.m-switch button[aria-pressed="true"]{background:var(--btn);color:#fff}
+.m-panel[hidden]{display:none}
+.m-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:74px;padding:8px 6px 2px;background:rgba(255,255,255,.04);border-radius:14px;margin-bottom:10px}
+.m-bar{display:flex;flex-direction:column;align-items:center;gap:4px}
+.m-bar i{display:block;width:100%;max-width:18px;border-radius:5px;background:linear-gradient(180deg,#7a6cf0,#5143c4);transition:height .25s ease}
+.m-bar.hi i{background:linear-gradient(180deg,#f8dc98,#e3ac45)}
+.m-bar span{font-size:9px;color:#9390b8}
+.m-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;background:rgba(255,255,255,.04);border-radius:14px;margin-bottom:10px;text-align:center}
+.m-cal .wd{font-size:9px;color:#8c89b2;padding-bottom:2px}
+.m-cal .dy{font-size:11px;padding:4px 0;border-radius:7px;color:#d8d6f2;position:relative;font-variant-numeric:tabular-nums}
+.m-cal .dy.has{background:rgba(255,255,255,.08);font-weight:700}
+.m-cal .dy.sel{background:var(--btn);color:#fff}
+.m-cal .dy.has::after{content:"";display:block;width:4px;height:4px;border-radius:50%;margin:2px auto 0;background:var(--gold)}
+.m-cal .dy.paid::after{background:var(--green)}
+.m-cal .dy.sel::after{background:#fff}
+.m-rows{display:flex;flex-direction:column;gap:7px}
+.m-row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:8px 10px}
+.m-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.m-row-mid{min-width:0;flex:1}
+.m-row-mid b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-row-mid small{display:block;font-size:10.5px;color:#a8a5cb}
+.m-row-mid small.warn{color:var(--gold)}
+.m-row-amt{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-hint{text-align:center;font-size:11px;color:#9390b8;margin-top:9px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Sections */
+.section{padding:72px 0 8px}
+.sec-head{max-width:660px;margin-bottom:28px}
+.sec-kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+@media (prefers-color-scheme:light){.sec-kicker{color:var(--btn)}}
+.section h2{font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
+.sec-sub{margin:0;color:var(--mute);font-size:17px}
+
+/* Surface family showcase */
+.surf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.surf-tab{border:1px solid var(--line);background:var(--surface);color:var(--mute);padding:9px 16px;border-radius:999px;font:600 14px var(--font);cursor:pointer;transition:all .2s}
+.surf-tab:hover{color:var(--fg);border-color:var(--line2)}
+.surf-tab[aria-selected="true"]{background:var(--btn);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(103,88,223,.3)}
+.surf-stage{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--card-shadow)}
+.surf-stage[hidden]{display:none}
+.surf-copy h3{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}
+.surf-copy p{margin:0 0 16px;color:var(--mute);font-size:16px}
+.surf-pts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.surf-pts li{display:flex;align-items:baseline;gap:9px;font-size:14.5px}
+.surf-pts li::before{content:"✦";color:var(--gold);font-size:12px}
+@media (prefers-color-scheme:light){.surf-pts li::before{color:var(--btn)}}
+
+/* Mini cards inside showcase */
+.mock-card{border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.mc-home{background:linear-gradient(135deg,#171735,#393575);border:1px solid rgba(242,197,104,.28)}
+.mc-pay{background:var(--surface2);color:var(--fg);border:1px solid var(--line2);box-shadow:none}
+.mc-spend{background:linear-gradient(135deg,#232734,#513832);border-left:4px solid var(--bronze)}
+.mc-wid-wrap{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch}
+.mc-wid{border-radius:22px;padding:14px;background:linear-gradient(135deg,#171735,#393575);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:146px;border:1px solid rgba(242,197,104,.25)}
+.mc-wid-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--gold)}
+.mc-wid-big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.mc-wid-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mc-wid-row:last-of-type{border:0}
+.mc-label{font-size:12px;font-weight:700;opacity:.78;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.mc-num{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.mc-pills{display:flex;flex-wrap:wrap;gap:6px}
+.mc-pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(103,88,223,.14);color:var(--link)}
+.mc-pay .mc-pill.on{background:var(--btn);color:#fff}
+
+/* Bento grids */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--card-shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.pillar .dot{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6758df,#342e73);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 8px 20px rgba(103,88,223,.28)}
+.pillar .dot svg{width:21px;height:21px}
+
+/* Free vs Pro */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--card-shadow)}
+.plan.pro{background:linear-gradient(160deg,#171735,#29255a);color:#f3f2fc;border:1px solid rgba(242,197,104,.38)}
+.plan.pro p,.plan.pro li{color:#d3d0ee}
+.plan-tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--surface2);color:var(--mute);margin-bottom:10px}
+.plan.pro .plan-tag{background:var(--gold);color:#12132b}
+.plan h3{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.plan ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.plan li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.plan li::before{content:"✓";color:var(--green);font-weight:800}
+.plan.pro li::before{color:var(--gold)}
+
+/* Myth / Brand story */
+.story{margin-top:68px;border-radius:28px;padding:34px;background:
+  radial-gradient(500px 260px at 90% 10%,rgba(242,197,104,.18),transparent 70%),
+  linear-gradient(140deg,#141633,#252256);
+  color:#f3f2fc;border:1px solid rgba(242,197,104,.28);display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.story svg{width:76px;height:76px}
+.story h2{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+.story p{margin:0;color:#ccc9e8;max-width:58ch}
+
+/* Footer */
+footer{margin-top:76px;border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding:36px 22px 48px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:5px 0}
+footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
+.legal{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:880px){
+  .hero .wrap,.surf-stage,.plan-grid,.story,footer .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-top:42px;padding-bottom:54px;gap:34px}
+  .g3,.g2{grid-template-columns:1fr}
+  .mc-wid-wrap{grid-template-columns:1fr}
+  .nav{margin-left:0;width:100%;order:3}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DC98"/><stop offset=".55" stop-color="#F2C568"/><stop offset="1" stop-color="#D9A441"/></linearGradient>
+<symbol id="coin" viewBox="0 0 64 64">
+<ellipse cx="32" cy="32" rx="30" ry="11" transform="rotate(-24 32 32)" fill="none" stroke="#8072ec" stroke-width="2.4"/>
+<circle cx="32" cy="32" r="19" fill="url(#gold)"/>
+<circle cx="32" cy="32" r="15" fill="none" stroke="#B98A2C" stroke-width="1.4" opacity=".6"/>
+<path d="M35 22v13c0 4-2.6 6.5-6 6.5-2.3 0-4-.9-5-2.6" fill="none" stroke="#101329" stroke-width="4" stroke-linecap="round"/>
+<circle cx="59.4" cy="19.8" r="3.2" fill="#F2C568"/>
+</symbol></defs></svg>
+<a class="skip" href="#main"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="bar">
+<a class="brand" href="index.html" data-href="index.html" aria-label="Juno"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span>Juno</span><small>Moneta</small></a>
+<nav class="nav" aria-label="Site"><a href="privacy.html" data-href="privacy.html"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a><a href="kvkk.html" data-href="kvkk.html"><span lang="tr">KVKK</span><span lang="en">KVKK</span></a><a href="support.html" data-href="support.html" aria-current="page"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="terms.html" data-href="terms.html"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a></nav>
+<div class="lang" role="group" aria-label="Language / Dil"><button type="button" data-set="tr" aria-pressed="false">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main id="main" class="doc"><h1><span lang="tr">Juno destek</span><span class="sep"> / </span><span lang="en">Support</span></h1>
+<section lang="tr">
+<h2 class="langlabel">Türkçe</h2>
 <h3>Juno ne yapar?</h3>
-<p>Juno, aboneliklerini, faturalarını ve kart son ödemelerini kendi maillerinden <strong>senin cihazında</strong> bulur. Sunucu yok, hesap açmak yok.</p>
+<p>Juno, aboneliklerini, faturalarını, siparişlerini ve kart son ödemelerini kendi maillerinden <strong>senin cihazında</strong> bulur. Mail gövdeleri, alıntılar veya konu satırları saklanmaz; yalnızca en az düzeyde özet veri (satıcı, tarih, tutar, para birimi, varsa maskelenmiş kart son 4 hanesi ve gönderen alan adı) dosya korumasıyla cihazında tutulur ve uygulama verileri ile widget özeti cihaz yedeğine dahil edilmez. Sunucu yok, hesap açmak yok.</p>
 <h3>Gmail nasıl bağlanır?</h3>
-<ol><li>Google hesabında <strong>İki adımlı doğrulamayı</strong> aç.</li><li><a href="https://myaccount.google.com/apppasswords">Uygulama şifreleri</a> sayfasında "Juno" adıyla bir şifre oluştur.</li><li>Juno → Ayarlar → Mail hesapları → Hesap ekle → Gmail. Mail adresini ve 16 harfli şifreyi yapıştır.</li></ol>
+<ol><li>Google hesabında <strong>İki adımlı doğrulamayı</strong> aç.</li><li><a href="https://myaccount.google.com/apppasswords" rel="noopener">Uygulama şifreleri</a> sayfasında "Juno" adıyla bir şifre oluştur.</li><li>Juno → Ayarlar → Mail hesapları → Hesap ekle → Gmail. Mail adresini ve 16 harfli şifreyi yapıştır.</li></ol>
 <p>Bu şifre Gmail şifren değildir; istediğin an Google hesabından silebilirsin.</p>
 <h3>iCloud Mail nasıl bağlanır?</h3>
-<p><a href="https://account.apple.com">account.apple.com</a> → Giriş ve Güvenlik → Uygulamaya Özel Şifreler'den bir şifre oluştur ve Juno'ya yapıştır.</p>
+<p><a href="https://account.apple.com" rel="noopener">account.apple.com</a> → Giriş ve Güvenlik → Uygulamaya Özel Şifreler'den bir şifre oluştur ve Juno'ya yapıştır.</p>
 <h3>Outlook / Hotmail nasıl bağlanır?</h3>
 <p>Hesap ekle → Outlook / Hotmail. Microsoft'un kendi giriş ekranı açılır; Juno yalnızca okuma izni ister.</p>
 <h3>Bir abonelik bulunamadı ya da yanlış</h3>
 <p>Ödemeye dokun → Düzenle. Senin düzelttiğin bilgi her zaman mailden gelenin önüne geçer.</p>
 <h3>Pro aboneliğimi nasıl iptal ederim?</h3>
-<p>iPhone Ayarlar → adın → Abonelikler → Juno.</p>
+<p>Ayarlar → Apple Hesabı → Abonelikler → Juno. Kalıcı Pro tek seferlik ödemedir; iptal edilecek bir aboneliği yoktur.</p>
 <h3>Verilerimi nasıl silerim?</h3>
-<p>Juno → Ayarlar → Gizlilik ve veriler → Her şeyi sil. Uygulamayı silmek de tüm verileri siler.</p>
+<p>Tüm yerel kayıtlarını ve kayıtlı giriş bilgilerini kaldırmak için uygulamayı silmeden önce Ayarlar → Gizlilik ve Veriler → Her Şeyi Sil seçeneğini kullan. Bu işlem uygulama verilerini, kayıtlı mail hesaplarını ve Anahtar Zinciri (Keychain) bilgilerini, hatırlatmaları ve widget özetini cihazdan siler.</p>
 <h3>Verilerimi nasıl dışa aktarırım?</h3>
 <p>Juno → Ayarlar → Gizlilik ve veriler → Verilerini dışa aktar (CSV). Ödemeler, makbuzlar ve siparişler tek bir tablo dosyası olur; Numbers veya Excel'de açılır.</p>
 <h3>İletişim</h3>
-<p>[E-POSTA]</p>
-<h2>English</h2>
+<p><a href="mailto:astrisapps@gmail.com">astrisapps@gmail.com</a></p>
+<p>Destek talebinde şifreni, tam kart numaranı veya mail içeriğinin tamamını paylaşma. Ekran görüntülerindeki kişisel bilgileri gizleyebilirsin. Gönderdiğin bilgiler yalnızca talebini yanıtlamak için işlenir; ayrıntılar için KVKK Aydınlatma Metni'ne bak.</p>
+</section>
+<section lang="en">
+<h2 class="langlabel">English</h2>
 <h3>What does Juno do?</h3>
-<p>Juno finds your subscriptions, bills and card due dates in your own mail, <strong>on your device</strong>. No server, no account.</p>
+<p>Juno finds your subscriptions, bills, orders and card due dates in your own mail, <strong>on your device</strong>. No mail bodies, excerpts or subjects are stored; only minimal derived metadata (merchant, date, amount, currency, masked card last 4 digits when present, and sender domain) stays locally with file protection, and both app data and the widget snapshot are excluded from device/iCloud backups. No server, no account.</p>
 <h3>Connecting Gmail</h3>
-<ol><li>Turn on <strong>2-Step Verification</strong> in your Google Account.</li><li>Create a password named "Juno" on the <a href="https://myaccount.google.com/apppasswords">App passwords</a> page.</li><li>Juno → Settings → Mail accounts → Add account → Gmail. Paste your address and the 16-letter password.</li></ol>
+<ol><li>Turn on <strong>2-Step Verification</strong> in your Google Account.</li><li>Create a password named "Juno" on the <a href="https://myaccount.google.com/apppasswords" rel="noopener">App passwords</a> page.</li><li>Juno → Settings → Mail accounts → Add account → Gmail. Paste your address and the 16-letter password.</li></ol>
 <p>It isn't your Gmail password, and you can delete it from your Google Account at any time.</p>
 <h3>Connecting iCloud Mail</h3>
-<p>Create an app-specific password at <a href="https://account.apple.com">account.apple.com</a> → Sign-In and Security, then paste it into Juno.</p>
+<p>Create an app-specific password at <a href="https://account.apple.com" rel="noopener">account.apple.com</a> → Sign-In and Security, then paste it into Juno.</p>
 <h3>Connecting Outlook / Hotmail</h3>
 <p>Add account → Outlook / Hotmail. Microsoft's own sign-in opens; Juno asks for read-only access.</p>
 <h3>A subscription is missing or wrong</h3>
 <p>Tap it → Edit. What you correct always wins over what a mail says.</p>
 <h3>Cancelling Pro</h3>
-<p>iPhone Settings → your name → Subscriptions → Juno.</p>
+<p>Settings → Apple Account → Subscriptions → Juno. Lifetime Pro is a one-time payment; there is no subscription to cancel.</p>
 <h3>Deleting your data</h3>
-<p>Juno → Settings → Privacy and data → Delete everything. Deleting the app also removes everything.</p>
+<p>To remove all local records and saved sign-in credentials, use Settings → Privacy and Data → Delete Everything before uninstalling the app. This wipes app data, saved mail accounts and Keychain credentials, scheduled reminders, and the widget snapshot from the device.</p>
 <h3>Exporting your data</h3>
 <p>Juno → Settings → Privacy and data → Export your data (CSV). Payments, receipts and orders become one spreadsheet file that opens in Numbers or Excel.</p>
 <h3>Contact</h3>
-<p>[EMAIL]</p></main></body></html>
+<p><a href="mailto:astrisapps@gmail.com">astrisapps@gmail.com</a></p>
+<p>Do not share your password, full card number or the full content of a mail in a support request. You can hide personal details in screenshots. What you send is processed only to answer your request; see the KVKK Disclosure for details.</p>
+</section></main>
+<footer><div class="wrap">
+<div>
+  <a class="brand" href="index.html" data-href="index.html" style="margin-bottom:10px"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span>Juno</span></a>
+  <p><span lang="tr">Aboneliklerini ve düzenli ödemelerini kendi cihazında takip et.</span><span lang="en">Track your subscriptions and recurring payments right on your device.</span></p>
+</div>
+<div><h4><span lang="tr">Sayfalar</span><span lang="en">Pages</span></h4><ul>
+<li><a href="privacy.html" data-href="privacy.html"><span lang="tr">Gizlilik Politikası</span><span lang="en">Privacy Policy</span></a></li>
+<li><a href="kvkk.html" data-href="kvkk.html"><span lang="tr">KVKK Aydınlatma Metni</span><span lang="en">KVKK Disclosure</span></a></li>
+<li><a href="terms.html" data-href="terms.html"><span lang="tr">Kullanım Koşulları</span><span lang="en">Terms of Use</span></a></li>
+<li><a href="support.html" data-href="support.html"><span lang="tr">Destek</span><span lang="en">Support</span></a></li>
+</ul></div>
+<div><h4><span lang="tr">İletişim / Künye</span><span lang="en">Contact / Imprint</span></h4>
+<p><span lang="tr">Geliştirici</span><span lang="en">Developer</span>: Berkay Yıldız (Astris)</p>
+<p><span lang="tr">Destek</span><span lang="en">Support</span>: <a href="mailto:astrisapps@gmail.com">astrisapps@gmail.com</a></p>
+<p><span lang="tr">Yer sağlayıcı</span><span lang="en">Hosting</span>: GitHub Pages</p></div>
+<div class="legal">
+  <span><span lang="tr">Bu site çerez, analiz aracı, reklam veya harici yazı tipi kullanmaz.</span><span lang="en">This site uses no cookies, analytics, ads or external fonts.</span></span>
+  <span>© 2026 Juno · Astris</span>
+</div>
+</div></footer>
+<script>(function(){
+var d=document.documentElement,q=function(s){return document.querySelectorAll(s)},byId=function(id){return document.getElementById(id)};
+d.className+=" js";
+var h=location.hash.slice(1);
+var curLang=(h==="en"||h==="tr")?h:(((navigator.language||"tr").slice(0,2)==="en")?"en":"tr");
+var curCurr="TRY",curMode="chart";
+
+var DATA={
+  TRY:{
+    tr:{total:"₺1.489,90",paid:"₺960,00",rem:"₺529,90",bars:[26,44,18,62,36,48,30]},
+    en:{total:"$129.97",paid:"$84.98",rem:"$44.99",bars:[26,44,18,62,36,48,30]}
+  },
+  USD:{
+    tr:{total:"$20,00",paid:"$0,00",rem:"$20,00",bars:[0,0,0,52,0,0,0]},
+    en:{total:"€14.99",paid:"€0.00",rem:"€14.99",bars:[0,0,0,52,0,0,0]}
+  }
+};
+
+function renderPhone(){
+  var set=DATA[curCurr]&&DATA[curCurr][curLang];
+  if(!set)return;
+  var amt=byId("m-amt"),paid=byId("m-paid"),rem=byId("m-rem");
+  if(amt){
+    amt.textContent=(curMode==="calendar")
+      ?(curLang==="tr"?"₺1.489,90 + $20,00":"$129.97 + €14.99")
+      :set.total;
+  }
+  if(paid)paid.textContent=set.paid;
+  if(rem)rem.textContent=set.rem;
+  var bars=q("#m-bars .m-bar i");
+  bars.forEach(function(b,i){b.style.height=(set.bars[i]||8)+"px"});
+  q(".m-chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-curr")===curCurr?"true":"false")});
+  var chips=byId("m-chips");
+  if(chips)chips.style.display=(curMode==="calendar")?"none":"flex";
+  q(".m-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-mode")===curMode?"true":"false")});
+  var pc=byId("panel-chart"),pk=byId("panel-calendar");
+  if(pc)pc.hidden=(curMode!=="chart");
+  if(pk)pk.hidden=(curMode!=="calendar");
+}
+
+function setLang(x){
+  curLang=x;
+  d.setAttribute("data-l",x);d.lang=x;
+  q(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set")===x?"true":"false")});
+  q("a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href")+"#"+x});
+  if(history.replaceState){history.replaceState(null,"",location.pathname+location.search+"#"+x)}
+  renderPhone();
+}
+
+q(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"))})});
+q(".m-chip").forEach(function(c){c.addEventListener("click",function(){curCurr=c.getAttribute("data-curr");renderPhone()})});
+q(".m-switch button").forEach(function(b){b.addEventListener("click",function(){curMode=b.getAttribute("data-mode");renderPhone()})});
+
+q(".surf-tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    var id=tab.getAttribute("data-surf");
+    q(".surf-tab").forEach(function(t){t.setAttribute("aria-selected",t===tab?"true":"false")});
+    q(".surf-stage").forEach(function(p){p.hidden=(p.getAttribute("data-surf-panel")!==id)});
+  });
+});
+
+setLang(curLang);
+})();</script>
+</body></html>
