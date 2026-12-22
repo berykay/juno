@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr" data-l="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#1a1052">
 <meta name="description" content="Juno — Aboneliklerini bil. Ödemelerini kaçırma. Tamamen ücretsiz. / Know your subscriptions. Never miss a payment. Completely free.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201024%201024%27%3E%3Crect%20width%3D%271024%27%20height%3D%271024%27%20rx%3D%27236%27%20fill%3D%27%236a45e6%27/%3E%3Cpath%20d%3D%27M117.3%20368.4A420%20150%2020%200%201%20906.7%20655.6A420%20116%2020%200%200%20117.3%20368.4Z%27%20fill%3D%27%23e2daff%27%20fill-opacity%3D%27.72%27/%3E%3Ccircle%20cx%3D%27512%27%20cy%3D%27512%27%20r%3D%27272%27%20fill%3D%27%23ffc24d%27/%3E%3Cpath%20d%3D%27M582%20342V470A74%2074%200%200%201%20434%20470%27%20fill%3D%27none%27%20stroke%3D%27%235a34d8%27%20stroke-width%3D%2786%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M117.3%20368.4A420%20196%2020%200%200%20906.7%20655.6A420%20130%2020%200%201%20117.3%20368.4Z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M818%20114Q835.7%20200.3%20922%20218Q835.7%20235.7%20818%20322Q800.3%20235.7%20714%20218Q800.3%20200.3%20818%20114Z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201024%201024%27%3E%3Crect%20width%3D%271024%27%20height%3D%271024%27%20rx%3D%27236%27%20fill%3D%27%236a45e6%27/%3E%3Cpath%20d%3D%27M108.3%20440.2A420%20150%2016%200%201%20915.7%20671.8A420%20116%2016%200%200%20108.3%20440.2Z%27%20fill%3D%27%23e2daff%27%20fill-opacity%3D%27.72%27/%3E%3Ccircle%20cx%3D%27512%27%20cy%3D%27512%27%20r%3D%27272%27%20fill%3D%27%23ffc24d%27/%3E%3Cpath%20d%3D%27M582%20384V512A74%2074%200%200%201%20434%20512%27%20fill%3D%27none%27%20stroke%3D%27%235a34d8%27%20stroke-width%3D%2786%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M108.3%20440.2A420%20190%2016%200%200%20915.7%20671.8A420%20140%2016%200%201%20108.3%20440.2Z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M818%20114Q835.7%20200.3%20922%20218Q835.7%20235.7%20818%20322Q800.3%20235.7%20714%20218Q800.3%20200.3%20818%20114Z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://berykay.github.io/juno/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Juno"><meta property="og:title" content="Juno — Aboneliklerini bil / Know your subscriptions">
 <meta property="og:description" content="Aboneliklerini mailinden kendisi bulur, zamları ve yaklaşan ödemeleri haber verir. Ücretsiz. / Finds your subscriptions in your mail, flags price rises and upcoming payments. Free.">
@@ -176,40 +176,50 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .m-alert{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(242,197,104,.12);border:1px solid rgba(242,197,104,.28);font-size:11px;color:#f8dc98;margin-bottom:8px}
 .m-surf{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px}
 
-/* iPhone Duo: two halves hinged at x=298 inside a fixed 600x420 stage (fitAll scale never changes).
-   JS drives --f (0 folded .. 1 open, eased), --s = sin(pi*f), --inn/--cov (content cross-fade at the middle),
-   --dx/--dy (orbit dot) and --sx (coin sheen). Only transform and opacity move, plus a brief blur at mid-way. */
+/* iPhone Duo, as on Apple's page: closed, the spine is the LEFT edge of the cover display, the cover camera is top
+   right and the side button sits on the right edge; the cover is the back of the LEFT inner half.
+   Inside a fixed 600x420 stage (fitAll scale never changes) the right half (x=298..596) stays still and the left
+   leaf (x=0..298) turns about the hinge at x=298, from +180deg (closed: lying on the right half, its back = cover)
+   to 0 (open). While closed the device shifts -149px so the folded phone stays centred. The back face's own
+   180deg turn cancels the leaf's, so no content is ever mirrored. JS drives --f (0 folded .. 1 open, eased),
+   --s = sin(pi*f), --inn/--cov (content cross-fade at the middle), --dx/--dy (orbit dot) and --sx (coin sheen).
+   Only transform and opacity move, plus a brief blur at mid-way. */
 .duo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;min-width:0}
 .duo{width:600px;height:420px;perspective:1800px;color:#f3f2fc}
-.duo-dev{position:absolute;left:2px;top:0;width:596px;height:420px;transform-style:preserve-3d;transform:translateX(calc(149px*(1 - var(--f))))}
+.duo-dev{position:absolute;left:2px;top:0;width:596px;height:420px;transform-style:preserve-3d;transform:translateX(calc(-149px*(1 - var(--f))))}
 .duo-half{position:absolute;top:0;left:0;width:298px;height:420px;background:#0c0f22;border:2px solid rgba(242,197,104,.34);padding:8px;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
-.duo-left{border-right:0;padding-right:0;border-radius:24px 0 0 24px;overflow:hidden;transform-origin:100% 50%;transform:rotateY(calc(12deg*var(--s)))}
-.duo-leaf{position:absolute;left:298px;top:0;width:298px;height:420px;transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(1px) rotateY(calc(-180deg*(1 - var(--f))))}
-.duo-front{border-left:0;padding-left:0;border-radius:0 24px 24px 0}
-.duo-back{border-radius:34px 20px 20px 34px;transform:rotateY(180deg)}
+.duo-right{left:298px;border-left:0;padding-left:0;border-radius:0 24px 24px 0;overflow:hidden;transform-origin:0 50%;transform:rotateY(calc(-12deg*var(--s)))}
+.duo-leaf{position:absolute;left:0;top:0;width:298px;height:420px;transform-style:preserve-3d;transform-origin:100% 50%;transform:translateZ(1px) rotateY(calc(180deg*(1 - var(--f))))}
+.duo-front{border-right:0;padding-right:0;border-radius:24px 0 0 24px}
+.duo-back{border-radius:20px 34px 34px 20px;transform:rotateY(180deg)}
 .duo-scr{position:relative;height:100%;background:#11142b;overflow:hidden;filter:blur(calc(var(--s)*1.6px))}
-.duo-left .duo-scr{border-radius:16px 0 0 16px;background:linear-gradient(90deg,transparent calc(100% - 8px),rgba(0,0,0,.34)),#11142b}
-.duo-front .duo-scr{border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(255,255,255,.07),transparent 7px),#11142b}
-.duo-back .duo-scr{border-radius:27px 12px 12px 27px;padding:9px 12px 8px}
+.duo-right .duo-scr{border-radius:0 16px 16px 0;background:linear-gradient(270deg,transparent calc(100% - 8px),rgba(0,0,0,.34)),#11142b}
+.duo-front .duo-scr{border-radius:16px 0 0 16px;background:linear-gradient(270deg,rgba(255,255,255,.07),transparent 7px),#11142b}
+.duo-back .duo-scr{border-radius:12px 27px 27px 12px;padding:9px 12px 8px}
 .duo-pad{height:100%;min-width:0}
 .duo-in .duo-pad{opacity:var(--inn);padding:12px 14px 10px 12px}
-.duo-front .duo-pad{padding:12px 12px 10px 14px}
+.duo-right .duo-pad{padding:12px 12px 10px 14px}
 .duo-back .duo-pad{opacity:var(--cov)}
-/* moving shadow: the leaf's cast shadow shrinks toward the hinge; each face darkens while edge-on; ground shadow grows */
-.duo-cast{position:absolute;top:8px;bottom:8px;left:8px;right:0;border-radius:16px 0 0 16px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.6));transform-origin:100% 50%;transform:scaleX(calc(1 - var(--f)));opacity:var(--s)}
+/* moving shadow: the leaf's cast shadow on the right half shrinks toward the hinge; each face darkens while edge-on; ground shadow grows */
+.duo-cast{position:absolute;top:8px;bottom:8px;left:0;right:8px;border-radius:0 16px 16px 0;pointer-events:none;background:linear-gradient(270deg,transparent,rgba(0,0,0,.6));transform-origin:0 50%;transform:scaleX(calc(1 - var(--f)));opacity:var(--s)}
 .duo-shade{position:absolute;inset:0;border-radius:inherit;background:#000;pointer-events:none;opacity:calc(var(--s)*.5)}
-.duo-ground{position:absolute;left:0;top:398px;width:596px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);transform-origin:0 50%;transform:translateZ(-2px) scaleX(calc(.5 + .5*var(--f)))}
-.duo-spine{position:absolute;top:18px;bottom:18px;right:-1px;width:9px;border-radius:3px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.2) 0 2px,rgba(0,0,0,.35) 2px 4px),linear-gradient(90deg,#3a3d63,#171a38);box-shadow:0 0 0 1px rgba(242,197,104,.3)}
-.duo-edge{position:absolute;top:14px;bottom:14px;left:290px;width:11px;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#1b1e42 0 33%,#12152f 33% 66%,#0b0d20 66%);box-shadow:inset 0 0 0 1px rgba(242,197,104,.18);opacity:clamp(0,calc(1 - var(--f)*3),1)}
-/* compact cover content: hero without tiles, short chart */
+.duo-ground{position:absolute;left:0;top:398px;width:596px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);transform-origin:100% 50%;transform:translateZ(-2px) scaleX(calc(.5 + .5*var(--f)))}
+/* cover details: spine on the hinge (left) edge, camera top right, side button on the outer (right) edge */
+.duo-spine{position:absolute;top:18px;bottom:18px;left:-1px;width:9px;border-radius:3px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.2) 0 2px,rgba(0,0,0,.35) 2px 4px),linear-gradient(270deg,#3a3d63,#171a38);box-shadow:0 0 0 1px rgba(242,197,104,.3)}
+.duo-cam{position:absolute;z-index:1;top:10px;right:13px;width:11px;height:11px;border-radius:50%;background:#05060f;box-shadow:0 0 0 1.5px rgba(255,255,255,.1)}
+.duo-key{position:absolute;right:-5px;top:112px;width:3px;height:54px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#2a2d52,#4d5185)}
+/* exposed edge of the stacked halves, peeking out on the spine side while folded */
+.duo-edge{position:absolute;top:14px;bottom:14px;left:295px;width:11px;border-radius:8px 0 0 8px;background:linear-gradient(270deg,#1b1e42 0 33%,#12152f 33% 66%,#0b0d20 66%);box-shadow:inset 0 0 0 1px rgba(242,197,104,.18);opacity:clamp(0,calc(1 - var(--f)*3),1)}
+/* compact cover content: hero without tiles, short chart; the centre notch gives way to the top-right camera */
 .duo-back{--k:.62}
 .duo-back .m-tiles{display:none}
 .duo-back .m-viz{height:92px;padding:6px;margin-bottom:8px}
 .duo-back .m-cal .dy{padding:1px 0;font-size:9.5px}
 .duo-back .m-hero{padding:12px 14px;margin-bottom:8px}
 .duo-back .m-switch{margin-bottom:7px}
-.duo-back .statusbar{margin-bottom:7px}
+.duo-back .statusbar{margin-bottom:7px;padding-right:20px}
+.duo-back .notch{visibility:hidden}
 /* hinge-driven orbit, as JunoHingeMotion: tilt -28deg + 8deg*p, dot at -52deg + 28deg*p, sheen (-.04 + .08p) x coin diameter */
 .duo .m-orb-g,.hc-orb{transform:rotate(calc(-28deg + 8deg*var(--f)))}
 .hc-orb{transform-origin:32px 32px;transform:rotate(calc(16deg + 8deg*var(--f)))}
@@ -269,6 +279,9 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .w-tile{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
 .w-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w-amt{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-bar .w-when{font-size:13px}
+.w-bar i.w-tile{font-style:normal}
+.w-sub{font-size:10px;line-height:1.35;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1);min-width:0}
 .w-row:last-of-type{border:0}
 .w-row .w-tile{width:22px;height:22px;border-radius:7px;font-size:10.5px}
@@ -294,122 +307,150 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .section h2{font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
 .sec-sub{margin:0;color:var(--mute);font-size:17px}
 
-/* Craft story. Default (no JS, <900px, short window, reduced motion): stacked steps, each with its finished screen.
-   .story-on (JS): text scrolls on the left, one persistent sticky phone on the right. Scroll position sets the
-   --q* scene variables (0..1) on that phone; everything inside moves with transform/opacity only. */
-.st-steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.st-step{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 28px;box-shadow:var(--card-shadow)}
-.st-n{font:700 12px var(--mono);letter-spacing:.08em;color:var(--gold);margin:0 0 8px}
-@media (prefers-color-scheme:light){.st-n{color:var(--btn)}}
-.st-copy h3{margin:0 0 8px;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em}
-.st-copy p:last-child{margin:0;color:var(--mute);font-size:17px;max-width:24em}
-.st-shot{width:240px;height:501px;justify-self:center}
-.st-shot .sp{transform:scale(.8);transform-origin:0 0}
-.st-sticky{display:none}
-@media (max-width:899px){.st-step{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
-@media (max-width:340px){.st-shot{width:204px;height:426px}.st-shot .sp{transform:scale(.68)}}
-.story-on .st-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.story-on .st-steps{gap:0}
-.story-on .st-step{min-height:86vh;grid-template-columns:minmax(0,1fr);align-content:center;background:none;border:0;box-shadow:none;padding:0 0 0 4px}
-.story-on .st-shot{display:none}
-.story-on .st-sticky{display:block;position:sticky;top:calc(50vh - 283px);height:626px}
-.st-sticky .sp-mail,.st-sticky .sp-sheet,.st-sticky .sp-lock,.st-sticky .sp-app,.st-sticky .sp-spend{will-change:transform,opacity}
+/* What Juno does: a scroll story (showcase(), syRender in JS). Default (no JS, <900px, short window, reduced motion):
+   .sy-static, six stacked sections, headline above the finished picture. .story-on (JS): .sy-run, one sticky stage
+   below the header; text blocks swap sides and the same canvas objects travel from scene to scene, driven only by
+   CSS variables (transform, opacity, one SVG stroke). The canvas is 720x460 in units of .1em, so the same markup
+   scales by font-size in the static pictures (container query) and by transform on the stage. */
+.sy-static{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.sy-item{padding:30px 30px 26px;border-radius:28px;color:#f3f2fc;background:radial-gradient(700px 360px at 85% 0,rgba(103,88,223,.3),transparent 70%),linear-gradient(170deg,#161a3e,#0b0e20);border:1px solid rgba(167,160,255,.16);box-shadow:var(--card-shadow);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.sy-item.sy-pre{opacity:0;transform:translateY(28px)}
+.sy-n{margin:0 0 10px;font:700 12px var(--mono);letter-spacing:.1em;color:var(--gold)}
+.sy-tx h3{margin:0 0 12px;font-size:clamp(30px,4.6vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:#fff}
+.sy-s{margin:0 0 14px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:#d3cff2;max-width:30em}
+.sy-num{margin:0;font-size:clamp(22px,2.5vw,34px);line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:tabular-nums}
+.sy-pic{container-type:inline-size;max-width:720px;margin:24px auto 0;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(167,160,255,.12)}
+.sy-pic .sy-cv{position:relative;width:100%;aspect-ratio:72/46;font-size:clamp(3.5px,1.25vw,10px);font-size:calc(100cqw / 72)}
+@media (max-width:520px){.sy-item{padding:24px 16px 16px;border-radius:22px}.sy-pic{margin-top:18px;border-radius:14px}}
+.sy-run{display:none}
+.story-on .sy-static{display:none}
+.story-on .sy-run{display:block;position:relative;width:min(1180px,calc(100vw - 32px));margin-left:calc(50% - min(590px,50vw - 16px))}
+.sy-stage{position:sticky;top:calc(var(--hdr,60px) + 8px);height:calc(100vh - var(--hdr,60px) - 16px);overflow:hidden;border-radius:32px;color:#f3f2fc;
+  background:radial-gradient(900px 560px at 78% 18%,rgba(103,88,223,.34),transparent 70%),radial-gradient(700px 420px at 8% 100%,rgba(242,197,104,.12),transparent 70%),linear-gradient(170deg,#1a1052,#0b0e20 62%)}
+.sy-sp{height:125vh}
+.sy-stage .sy-cv{position:absolute;left:0;top:0;width:720px;height:460px;font-size:10px;transform-origin:0 0;transform:translate(calc(var(--cx,0)*1px),calc(var(--cy,0)*1px)) scale(var(--cs,1))}
+.sy-stage .sy-o{will-change:transform,opacity}
+.sy-stage .sy-tx{position:absolute;z-index:2;pointer-events:none;opacity:var(--t,1);transform:translateY(calc((1 - var(--t,1))*26px))}
+.sy-stage .sy-l,.sy-stage .sy-r{top:0;bottom:0;width:36%;display:flex;flex-direction:column;justify-content:center}
+.sy-stage .sy-l{left:4.5%}
+.sy-stage .sy-r{right:4.5%}
+.sy-stage .sy-c{left:8%;right:8%;top:clamp(22px,5vh,52px);text-align:center}
+.sy-stage .sy-tx h3{font-size:clamp(40px,4.6vw,64px)}
+.sy-stage .sy-c h3{font-size:clamp(32px,3.5vw,50px);margin-bottom:8px}
+.sy-stage .sy-c .sy-n{margin-bottom:6px}
+.sy-stage .sy-c .sy-s{margin:0 auto}
+.sy-stage .sy-c .sy-num{display:none}
 
-/* Story phone: fixed 300x626 frame, 280x606 screen, absolute layout so scenes never reflow */
-.sp{position:relative;width:300px;height:626px;background:#0c0f22;border:2px solid rgba(185,176,255,.28);border-radius:46px;padding:8px;box-shadow:0 36px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);color:#f3f2fc;font-size:12px;line-height:1.4;text-align:left}
-.sp-scr{position:relative;width:280px;height:606px;border-radius:38px;overflow:hidden;background:#11142b}
-.sp-sb{position:absolute;z-index:9;top:12px;left:24px;right:22px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;line-height:16px;color:rgba(255,255,255,.86);font-variant-numeric:tabular-nums}
-.sp-island{position:absolute;left:50%;top:-2px;width:78px;height:20px;margin-left:-39px;border-radius:12px;background:#05060f}
-.sp-app,.sp-home,.sp-dimmable{position:absolute;inset:0}
-.sp-app{transform-origin:50% 45%;transform:scale(calc(1 - .1*var(--qhs)));opacity:calc(1 - var(--qhs))}
-.sp-dimmable{opacity:calc(.3 + .7*var(--qm))}
-.sp-card{position:absolute;left:12px;right:12px;top:38px;margin:0}
-.sp-est{opacity:var(--qc)}
-.sp-t1{opacity:var(--qt1);transform:translateY(calc((1 - var(--qt1))*10px))}
-.sp-t2{opacity:var(--qt2);transform:translateY(calc((1 - var(--qt2))*10px))}
-.sp-switch{position:absolute;left:50%;top:204px;width:180px;height:28px;margin-left:-90px;border-radius:999px;background:rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;font-size:11.5px;font-weight:600;color:#e4e2f6}
-.sp-switch span{position:relative}
-.sp-pill{position:absolute;left:3px;top:3px;bottom:3px;width:87px;border-radius:999px;background:var(--btn);transform:translateX(calc(var(--qk)*87px))}
-.sp-viz{position:absolute;left:12px;right:12px;top:240px;height:140px;border-radius:14px;background:rgba(255,255,255,.04)}
-.sp-chart,.sp-cal{position:absolute;inset:8px}
-.sp-chart{display:flex;opacity:calc(1 - var(--qk));transform:scale(calc(1 - .05*var(--qk)))}
-.sp-cal{width:auto;align-content:stretch;opacity:var(--qk);transform:scale(calc(.95 + .05*var(--qk)))}
-.sp-cal .dy{padding:0;font-size:10px;line-height:1}
-.sp-cal .dy>b{position:relative;font-weight:inherit}
-.sp-cal .dy::after{position:relative}
-.sp-sel{position:absolute;inset:0;border-radius:6px;background:var(--btn);opacity:var(--qsel);transform:scale(calc(.5 + .5*var(--qsel)))}
-.sp-lhead{position:absolute;left:12px;right:12px;top:388px;margin:0}
-.sp-row{position:absolute;left:12px;right:12px;padding:6px 9px}
-.sp-r1{top:412px;opacity:clamp(0,calc((var(--qm) - .5)*2.4),1);transform:translateY(calc((1 - var(--qm))*-16px))}
-.sp-r2{top:456px}
-.sp-r3{top:500px}
-.sp-glow{position:absolute;inset:-1px;border-radius:12px;border:1.5px solid var(--gold);box-shadow:0 0 18px rgba(242,197,104,.35);opacity:calc(var(--qm)*(1 - var(--qc)))}
-.sp-tabs{position:absolute;z-index:3;left:0;right:0;bottom:0;height:54px;padding:8px 12px 0;background:#11142b;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:9px;font-weight:600;color:#a9a6cc}
-.sp-tabs span{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
-.sp-tabs svg{width:14px;height:14px}
-.sp-tabhl{position:absolute;left:12px;top:4px;width:64px;height:38px;border-radius:12px;background:rgba(242,197,104,.16);transform:translateX(calc(var(--qsp)*128px))}
-.sp-dim{position:absolute;z-index:4;inset:0;background:#000;pointer-events:none;opacity:calc((var(--qsh) - var(--qsp))*.5)}
-.sp-sheet{position:absolute;z-index:5;left:0;right:0;top:40px;bottom:0;border-radius:24px 24px 0 0;background:#151833;padding:8px 12px;transform:translateY(calc((1 - var(--qsh) + var(--qsp))*105%))}
-.sp-grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto 10px}
-.sp-dh{border-radius:18px;padding:13px 14px;background:linear-gradient(135deg,#171735,#393575);border:1px solid rgba(242,197,104,.22);margin-bottom:10px}
-.sp-dh-top{display:flex;align-items:center;gap:10px}
-.sp-dh .m-ico{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(255,255,255,.22)}
-.sp-dh b{display:block;font-size:15px}
-.sp-dh small{display:block;font-size:11px;color:rgba(255,255,255,.78)}
-.sp-dh-amt{display:flex;align-items:baseline;gap:6px;margin-top:10px;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
-.sp-dh-amt small{display:inline;font-size:12px;font-weight:600}
-.sp-up{margin-left:auto;align-self:center;font-size:11px;font-weight:800;letter-spacing:0;padding:3px 8px;border-radius:999px;background:var(--gold);color:#12132b;opacity:var(--qpr);transform:scale(calc(.7 + .3*var(--qpr)))}
-.sp-flag{line-height:1.35;margin-bottom:10px;opacity:var(--qpr);transform:translateY(calc((1 - var(--qpr))*10px))}
-.sp-status{position:relative;height:82px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-bottom:10px}
-.sp-sa,.sp-sr{position:absolute;inset:0;padding:10px 12px;font-size:11px;line-height:1.45;color:#d6d4ef}
-.sp-sa{opacity:calc(1 - var(--qrn))}
-.sp-sr{opacity:var(--qrn);transform:translateY(calc((1 - var(--qrn))*8px))}
-.sp-sa b,.sp-sr b{display:block;font-size:12.5px;margin-bottom:2px;color:#fff}
-.sp-gold{color:var(--gold);font-weight:700}
-.sp-list{border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-.sp-li{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;font-size:11.5px;border-top:1px solid rgba(255,255,255,.07)}
-.sp-li:first-child{border:0}
-.sp-li span:last-child{color:#a8a5cb;white-space:nowrap}
-.sp-spend{position:absolute;z-index:2;left:0;right:0;top:34px;bottom:54px;padding:6px 12px;background:#11142b;opacity:var(--qsp);transform:translateY(calc((1 - var(--qsp))*22px))}
-.sp-title{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0 0 8px}
-.sp-sc{border-radius:16px;padding:11px 14px;background:linear-gradient(135deg,#171735,#393575);border:1px solid rgba(242,197,104,.22);margin-bottom:10px}
-.sp-sc small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.sp-sc b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
-.sp-chartbox{border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:10px}
-.sp-cap{font-size:10.5px;color:#a8a5cb;margin-bottom:6px}
-.sp-sbars,.sp-months{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 4px}
-.sp-sbars{height:140px;align-items:end}
-.sp-col{position:relative;justify-self:center;width:22px;display:flex;flex-direction:column-reverse}
-.sp-col.dim{opacity:.4}
-.sp-seg{display:block;border-radius:3px}
-.sp-seg.s2{transform:translateY(calc(var(--qsx)*-2px))}
-.sp-seg.s3{transform:translateY(calc(var(--qsx)*-4px))}
-.sp-one{position:absolute;left:0;right:0;bottom:0;border-radius:4px;background:#8a86b8;opacity:calc(1 - var(--qsx))}
-.sp-months{padding-top:5px;text-align:center;font-size:9.5px;color:#a8a5cb}
-.sp-months b{border:1px solid #8b80ff;border-radius:999px;color:#c4bcff;padding:0 4px}
-.sp-leg{display:grid;gap:6px;opacity:var(--qsx);transform:translateY(calc((1 - var(--qsx))*8px))}
-.sp-leg div{display:flex;align-items:center;gap:8px;font-size:11.5px}
-.sp-leg i{width:9px;height:9px;border-radius:3px}
-.sp-leg b{margin-left:auto;font-variant-numeric:tabular-nums}
-.sp-hs{position:absolute;z-index:6;inset:0;opacity:var(--qhs);background:radial-gradient(120% 70% at 80% 0%,#4a3f9e,transparent 60%),radial-gradient(90% 60% at 0% 100%,rgba(242,197,104,.3),transparent 60%),#1a1840}
-.sp-ic{position:absolute;width:50px;height:50px;border-radius:13px;background:rgba(255,255,255,.15)}
-.sp-dock{position:absolute;left:10px;right:10px;top:520px;height:72px;border-radius:28px;background:rgba(255,255,255,.12)}
-.sp-ws,.sp-wm{position:absolute;left:14px;min-height:0}
-.sp-ws{top:50px;width:124px;height:124px;padding:11px;gap:4px;transform:translateY(calc((1 - var(--qhs))*26px)) scale(calc(.92 + .08*var(--qhs)))}
-.sp-ws .w-amt{font-size:16px}
-.sp-wm{right:14px;top:338px;height:140px;padding:11px 13px;transform:translateY(calc((1 - var(--qhs))*40px))}
-.sp-lock{position:absolute;z-index:7;left:0;right:0;top:0;height:326px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#0b0d22,#2a2664);box-shadow:0 14px 40px rgba(0,0,0,.5);text-align:center;padding:44px 16px 0;transform:translateY(calc((var(--qlk) - 1)*102%))}
-.sp-lock .ls-time{font-size:58px;margin:2px 0 12px}
-.sp-handle{position:absolute;left:50%;bottom:10px;width:110px;height:4px;margin-left:-55px;border-radius:2px;background:rgba(255,255,255,.5)}
-.sp-mail{position:absolute;z-index:8;left:14px;right:14px;top:130px;border-radius:18px;background:#f5f4fc;color:#1b1a3a;padding:13px 14px;box-shadow:0 22px 48px rgba(0,0,0,.45);transform-origin:50% 50%;
-  transform:translateY(calc(var(--qm)*222px)) scale(calc(1 - .45*var(--qm)));opacity:clamp(0,calc(1 - (var(--qm) - .55)*2.4),1)}
-.sp-mh{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-.sp-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d4537e;color:#fff;font-weight:800}
-.sp-mh b{display:block;font-size:12.5px}
-.sp-mh small{display:block;font-size:10.5px;color:#6b6990}
-.sp-subj{font-size:14px;font-weight:800;margin-bottom:6px}
-.sp-ml{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:4px 0;border-top:1px solid rgba(27,26,58,.1);font-variant-numeric:tabular-nums}
-.sp-found{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:#5546c9;color:#fff;font-size:10.5px;font-weight:700;opacity:clamp(0,calc((var(--qm) - .08)*5),1)}
+/* Story objects (canvas units: 1em = 10 canvas px) */
+.sy-cv{line-height:1.25;color:#f3f2fc;text-align:left}
+.sy-o{position:absolute;left:0;top:0;transform:translate(calc(var(--x,0)*.1em),calc(var(--y,0)*.1em)) rotate(calc(var(--r,0)*1deg)) scale(var(--s,1));opacity:var(--o,1)}
+.sy-ic{display:grid;place-items:center;flex-shrink:0;width:2em;height:2em;border-radius:.55em;font-size:1.4em;font-style:normal;font-weight:800;color:#fff}
+.sy-env{width:15em;height:10em;padding:1.2em 1.4em;border-radius:1.4em;background:linear-gradient(180deg,#fdfcff,#e8e6f7);color:#1b1a3a;box-shadow:0 1.8em 3.6em rgba(0,0,0,.42);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.sy-flap{position:absolute;left:0;top:0;width:100%;height:100%}
+.sy-env b,.sy-env small{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy-env b{font-size:1.35em}
+.sy-env small{font-size:1.15em;color:#6b6990}
+.sy-stamp{position:absolute;right:.9em;top:.8em;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#12132b;font-size:1.3em;font-style:normal;font-weight:800}
+.sy-tile{width:15em;height:10em;padding:1.1em 1.3em;border-radius:1.6em;background:linear-gradient(150deg,#2c2e6c,#17193a);border:.1em solid rgba(242,197,104,.38);box-shadow:0 1.6em 3.4em rgba(0,0,0,.45);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:.8em;align-items:center}
+.sy-tile small{justify-self:end;align-self:start;font-size:1.1em;font-weight:600;color:#c3bfe6;white-space:nowrap}
+.sy-tile b{grid-column:1/-1;align-self:end;font-size:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy-tile strong{grid-column:1/-1;font-size:1.9em;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sy-coin{width:12em;height:12em;filter:drop-shadow(0 1.4em 2.4em rgba(0,0,0,.45))}
+.sy-coin svg{display:block;width:100%;height:100%}
+.sy-pill{width:26em;height:4em;display:flex;align-items:center;justify-content:center;gap:.7em;border-radius:2em;background:rgba(242,197,104,.14);border:.1em solid rgba(242,197,104,.5);color:#f8dc98;font-weight:700}
+.sy-pill svg{width:1.8em;height:1.8em;flex-shrink:0}
+.sy-pill>em{font-style:normal;font-size:1.4em}
+.sy-tot{width:72em;text-align:center}
+.sy-tot small{display:block;font-size:1.6em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.sy-tot b{display:block;font-size:10.4em;line-height:1.05;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#cfc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sy-bar{display:grid;place-items:center;height:5.6em;border-radius:1.4em}
+.sy-bar>em{font-style:normal;font-size:2em;font-weight:800}
+.sy-bp .sy-bar{background:linear-gradient(90deg,#f8dc98,#e3ac45);color:#12132b}
+.sy-br .sy-bar{background:linear-gradient(90deg,#8a7cf6,#5143c4);color:#fff}
+.sy-band small{position:absolute;top:100%;left:.2em;margin-top:.5em;font-size:1.4em;font-weight:700;white-space:nowrap;color:#e6e4fa}
+.sy-br small{left:auto;right:.2em}
+.sy-cal{width:62em;height:36em;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:3em repeat(5,1fr);border-radius:2em;overflow:hidden;background:rgba(255,255,255,.05);border:.1em solid rgba(167,160,255,.2)}
+.sy-cal .wd{display:grid;place-items:center;font-size:1.2em;font-weight:700;letter-spacing:.06em;color:#8c89b2}
+.sy-cal .dy{padding:.5em .7em;border-top:1px solid rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.06);font-size:1.4em;font-weight:600;color:#cfcbef;font-variant-numeric:tabular-nums}
+.sy-cal .dy:nth-child(7n+1){border-left:0}
+.sy-cal .dy.paid{background:rgba(90,216,151,.1)}
+.sy-cal .dy.due{background:rgba(242,197,104,.1);color:#f8dc98}
+.sy-cal .dy.today b{display:inline-block;min-width:1.7em;text-align:center;border-radius:99em;background:#fff;color:#12132b}
+.sy-day{width:30em;height:17em;padding:1.5em 1.8em;border-radius:2em;background:linear-gradient(150deg,#34338a,#1a1b45);border:.1em solid rgba(242,197,104,.55);box-shadow:0 3em 6em rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:space-between}
+.sy-day>small{font-size:1.3em;font-weight:600;color:#d3cff2}
+.sy-dayrow{display:flex;align-items:center;gap:.9em}
+.sy-dayrow b{font-size:1.8em}
+.sy-day strong{font-size:3.4em;line-height:1.05;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sy-rem{align-self:flex-start;display:inline-flex;align-items:center;gap:.5em;padding:.35em .8em;border-radius:99em;background:rgba(242,197,104,.16);color:#f8dc98;font-size:1.25em;font-weight:700}
+.sy-rem svg{width:1.1em;height:1.1em;flex-shrink:0}
+.sy-pl{width:64em;height:15em;padding:1.6em 2em;border-radius:2em;background:linear-gradient(150deg,#2c2e6c,#17193a);border:.1em solid rgba(242,197,104,.45);box-shadow:0 2.4em 5em rgba(0,0,0,.5);display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;column-gap:1.2em;align-items:center;transform-origin:7% 28%}
+.sy-pl .sy-ic{font-size:2.6em}
+.sy-pln b{display:block;font-size:2em;line-height:1.15}
+.sy-pln small{font-size:1.3em;color:#c3bfe6}
+.sy-up{padding:.4em .8em;border-radius:99em;background:var(--gold);color:#12132b;font-size:1.5em;font-weight:800;white-space:nowrap}
+.sy-plp{grid-column:1/-1;align-self:end;display:flex;align-items:center;gap:1.4em}
+.sy-plp s{font-size:2.4em;font-weight:700;color:#9d9ac4;font-variant-numeric:tabular-nums}
+.sy-pls{width:14em;height:4em;flex-shrink:0}
+.sy-pls path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100px;stroke-dashoffset:calc((1 - var(--d,1))*100px)}
+.sy-plp strong{font-size:4em;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+.sy-how{width:64em;height:12em;padding:1.3em 2em;border-radius:2em;background:rgba(255,255,255,.06);border:.1em solid rgba(167,160,255,.24);display:flex;flex-direction:column;justify-content:space-between}
+.sy-how>b{font-size:1.6em}
+.sy-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em}
+.sy-steps>div{display:flex;align-items:center;gap:.6em;font-size:1.25em;line-height:1.2;color:#e6e4fa}
+.sy-steps i{flex-shrink:0;display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--btn);font-size:.9em;font-style:normal;font-weight:800;color:#fff}
+.sy-how>small{font-size:1.2em;font-weight:600;color:#f8dc98}
+.sy-off{width:64em;height:8em;padding:0 2em;border-radius:2em;background:rgba(90,216,151,.1);border:.1em solid rgba(90,216,151,.42);display:flex;align-items:center;gap:1.2em}
+.sy-okc{flex-shrink:0;display:grid;place-items:center;width:4em;height:4em;border-radius:50%;background:var(--green);color:#0b0e20}
+.sy-okc svg{width:2.2em;height:2.2em}
+.sy-off b{display:block;font-size:1.6em}
+.sy-off small{font-size:1.3em;color:#c9f2dc}
+.sy-om{width:9em;height:6em;padding:.7em .9em;border-radius:1em;background:#f5f4fc;color:#1b1a3a;box-shadow:0 1.2em 2.4em rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:flex-end}
+.sy-om>i{position:absolute;right:.8em;top:.8em;width:1.4em;height:1.4em;border-radius:50%}
+.sy-om b{font-size:1.25em}
+.sy-om small{font-size:1em;color:#6b6990;white-space:nowrap}
+.sy-bin{width:19em;height:6.4em;padding:.7em 1.4em;border-radius:1.6em;background:rgba(255,255,255,.06);border:.15em solid var(--c);display:grid;grid-template-columns:auto 1fr;column-gap:.7em;align-items:center;align-content:center}
+.sy-bin>i{width:1.2em;height:1.2em;border-radius:50%;background:var(--c)}
+.sy-bin>b{font-size:1.4em}
+.sy-bin>strong{grid-column:1/-1;font-size:1.5em;font-weight:800;font-variant-numeric:tabular-nums;opacity:var(--gr,1)}
+.sy-ch{width:64em;height:33em;padding:1.6em 2.2em 1.2em;border-radius:2em;background:rgba(255,255,255,.05);border:.1em solid rgba(167,160,255,.2);display:flex;flex-direction:column}
+.sy-chh{display:flex;align-items:baseline;gap:1em}
+.sy-chh b{font-size:1.6em}
+.sy-chh small{font-size:1.2em;color:#a8a5cb}
+.sy-chh strong{margin-left:auto;font-size:2em;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sy-cols{flex:1;display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:2em;margin-top:1em}
+.sy-col{display:flex;flex-direction:column;align-items:center;gap:.6em}
+.sy-stk{width:5.6em;display:flex;flex-direction:column-reverse;gap:.3em;transform-origin:50% 100%;transform:scaleY(var(--gr,1))}
+.sy-stk i{display:block;border-radius:.5em}
+.sy-col.dim .sy-stk{opacity:.45}
+.sy-col>em{font-style:normal;font-size:1.25em;color:#a8a5cb}
+.sy-col:last-child>em{color:#fff;font-weight:700}
+.sy-w{height:17em;padding:1.4em 1.6em;border-radius:2.4em;background:linear-gradient(135deg,#1d1c46,#3d3982);border:.1em solid rgba(242,197,104,.3);box-shadow:0 2.4em 5em rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:space-between}
+.sy-ws{width:17em}
+.sy-ws .sy-wb>em{color:rgba(255,255,255,.82)}
+.sy-ws small{display:block;margin-top:.15em;font-size:.95em;color:#b9b5df;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy-wm{width:36em}
+.sy-wb{display:flex;align-items:center;justify-content:space-between;gap:.6em;font-size:1.2em;font-weight:700}
+.sy-wb>span{display:inline-flex;align-items:center;gap:.4em}
+.sy-wb svg{width:1.4em;height:1.4em}
+.sy-wb>em{font-style:normal;color:var(--gold);white-space:nowrap}
+.sy-ws b{display:block;font-size:1.35em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy-ws strong{display:block;font-size:2.2em;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sy-wr{display:flex;align-items:center;gap:.7em;padding:.35em 0;border-top:1px solid rgba(255,255,255,.1);font-size:1.3em}
+.sy-wr:first-child{border-top:0}
+.sy-wr .sy-ic{font-size:.85em}
+.sy-wn{flex:1;min-width:0}
+.sy-wn>b,.sy-wn>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sy-wn>small{font-size:.85em;color:#b9b5df}
+.sy-wr>strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sy-wm .sy-wb>em{color:rgba(255,255,255,.75)}
+.sy-wt{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding-top:.6em;border-top:.1em solid rgba(255,255,255,.16);white-space:nowrap}
+.sy-wt>span{font-size:1.1em;color:rgba(255,255,255,.7)}
+.sy-wt>strong{font-size:1.4em;color:var(--gold);font-variant-numeric:tabular-nums}
+.sy-bg{width:56em;display:flex;gap:1.2em}
+.sy-bg>span{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.2em;border-radius:99em;font-size:1.7em;font-weight:800}
+.sy-bg>span:first-child{background:rgba(242,197,104,.16);border:.06em solid rgba(242,197,104,.55);color:#f8dc98}
+.sy-bg>span:last-child{background:rgba(103,88,223,.28);border:.06em solid rgba(167,160,255,.5);color:#e4e0ff}
+.sy-bg svg{width:1em;height:1em;flex-shrink:0}
 
 /* Bento grids */
 .grid{display:grid;gap:16px}
@@ -474,8 +515,8 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
 <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a85ff"/><stop offset="1" stop-color="#5b35d6"/></linearGradient>
 <linearGradient id="jtone" gradientUnits="userSpaceOnUse" x1="582" y1="299" x2="470" y2="587"><stop offset="0" stop-color="#7b55ff"/><stop offset="1" stop-color="#4420b8"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe699"/><stop offset=".5" stop-color="#ffc754"/><stop offset="1" stop-color="#ffa33b"/></linearGradient>
-<symbol id="coin" viewBox="60 60 904 904"><path d="M117.3 368.4A420 150 20 0 1 906.7 655.6A420 116 20 0 0 117.3 368.4Z" fill="#e2daff" fill-opacity=".72"/><circle cx="512" cy="512" r="272" fill="url(#planet)"/><path d="M243.3 554.5A420 160 20 0 0 690.5 717.3A272 272 0 0 1 243.3 554.5Z" fill="#ee7430" fill-opacity=".6"/><path d="M582 342V470A74 74 0 0 1 434 470" fill="none" stroke="url(#jtone)" stroke-width="86" stroke-linecap="round"/><path d="M117.3 368.4A420 196 20 0 0 906.7 655.6A420 130 20 0 1 117.3 368.4Z" fill="#fff"/><path d="M818 114Q835.7 200.3 922 218Q835.7 235.7 818 322Q800.3 235.7 714 218Q800.3 200.3 818 114Z" fill="#fff"/><path d="M214 744Q222.2 783.8 262 792Q222.2 800.2 214 840Q205.8 800.2 166 792Q205.8 783.8 214 744Z" fill="#f0ebff"/></symbol>
-<symbol id="icon" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="236" fill="url(#tile)"/><path d="M117.3 368.4A420 150 20 0 1 906.7 655.6A420 116 20 0 0 117.3 368.4Z" fill="#e2daff" fill-opacity=".72"/><circle cx="512" cy="512" r="272" fill="url(#planet)"/><path d="M243.3 554.5A420 160 20 0 0 690.5 717.3A272 272 0 0 1 243.3 554.5Z" fill="#ee7430" fill-opacity=".6"/><path d="M582 342V470A74 74 0 0 1 434 470" fill="none" stroke="url(#jtone)" stroke-width="86" stroke-linecap="round"/><path d="M117.3 368.4A420 196 20 0 0 906.7 655.6A420 130 20 0 1 117.3 368.4Z" fill="#fff"/><path d="M818 114Q835.7 200.3 922 218Q835.7 235.7 818 322Q800.3 235.7 714 218Q800.3 200.3 818 114Z" fill="#fff"/><path d="M214 744Q222.2 783.8 262 792Q222.2 800.2 214 840Q205.8 800.2 166 792Q205.8 783.8 214 744Z" fill="#f0ebff"/></symbol>
+<symbol id="coin" viewBox="60 60 904 904"><path d="M108.3 440.2A420 150 16 0 1 915.7 671.8A420 116 16 0 0 108.3 440.2Z" fill="#e2daff" fill-opacity=".72"/><circle cx="512" cy="512" r="272" fill="url(#planet)"/><path d="M582 384V512A74 74 0 0 1 434 512" fill="none" stroke="url(#jtone)" stroke-width="86" stroke-linecap="round"/><path d="M108.3 440.2A420 190 16 0 0 915.7 671.8A420 140 16 0 1 108.3 440.2Z" fill="#fff"/><path d="M818 114Q835.7 200.3 922 218Q835.7 235.7 818 322Q800.3 235.7 714 218Q800.3 200.3 818 114Z" fill="#fff"/><path d="M214 744Q222.2 783.8 262 792Q222.2 800.2 214 840Q205.8 800.2 166 792Q205.8 783.8 214 744Z" fill="#f0ebff"/></symbol>
+<symbol id="icon" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="236" fill="url(#tile)"/><path d="M108.3 440.2A420 150 16 0 1 915.7 671.8A420 116 16 0 0 108.3 440.2Z" fill="#e2daff" fill-opacity=".72"/><circle cx="512" cy="512" r="272" fill="url(#planet)"/><path d="M582 384V512A74 74 0 0 1 434 512" fill="none" stroke="url(#jtone)" stroke-width="86" stroke-linecap="round"/><path d="M108.3 440.2A420 190 16 0 0 915.7 671.8A420 140 16 0 1 108.3 440.2Z" fill="#fff"/><path d="M818 114Q835.7 200.3 922 218Q835.7 235.7 818 322Q800.3 235.7 714 218Q800.3 200.3 818 114Z" fill="#fff"/><path d="M214 744Q222.2 783.8 262 792Q222.2 800.2 214 840Q205.8 800.2 166 792Q205.8 783.8 214 744Z" fill="#f0ebff"/></symbol>
 <linearGradient id="hc-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="hc-clip"><circle cx="32" cy="32" r="19"/></clipPath></defs></svg>
 <a class="skip" href="#main"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
@@ -572,11 +613,35 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
       <div class="duo-dev">
         <div class="duo-ground" aria-hidden="true"></div>
         <div class="duo-edge" aria-hidden="true"></div>
-        <div class="duo-half duo-left duo-in" aria-hidden="true">
-          <div class="duo-scr"><div class="duo-pad"><div class="m-one"><div class="m-hero">
+        <div class="duo-half duo-right duo-in" aria-hidden="true">
+          <div class="duo-scr"><div class="duo-pad"><div class="m-alert"><span>✦</span><span><span lang="tr">Juno Uyarısı: 1 zam · 1 biten deneme</span><span lang="en">Juno Alert: 1 hike · 1 ending trial</span></span></div><div class="m-surf">
+    <div class="m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
+    <div class="m-rows">
+    <div class="m-row">
+      <div class="m-ico" style="background:#d4537e">M</div>
+      <div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div>
+      <span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span>
+    </div>
+    <div class="m-row">
+      <div class="m-ico" style="background:#378add">B</div>
+      <div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div>
+      <span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span>
+    </div>
+    <div class="m-row">
+      <div class="m-ico" style="background:#5546c9">Y</div>
+      <div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div>
+      <span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span>
+    </div>
+  </div>
+  </div></div></div>
+          <div class="duo-cast" aria-hidden="true"></div>
+        </div>
+        <div class="duo-leaf">
+          <div class="duo-half duo-front duo-in" aria-hidden="true">
+            <div class="duo-scr"><div class="duo-pad"><div class="m-one"><div class="m-hero">
     <svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
     <div class="m-top">
-      <span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="hc-orb"><ellipse cx="32" cy="32" rx="30" ry="11.4" fill="none" stroke="#8072ec" stroke-width="2.4"/></g><circle cx="32" cy="32" r="19" fill="url(#gold)"/><g clip-path="url(#hc-clip)"><rect class="hc-sheen" x="11" y="13" width="42" height="38" fill="url(#hc-sheen)"/></g><path d="M37.3 22.2v10.6a5.35 5.35 0 0 1-10.7 0" fill="none" stroke="#5a34d8" stroke-width="5.2" stroke-linecap="round"/><g class="hc-orb"><circle class="hc-dot" cx="32" cy="32" r="3.2" fill="#F2C568"/></g></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span>
+      <span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="hc-orb"><ellipse cx="32" cy="32" rx="30" ry="11.4" fill="none" stroke="#8072ec" stroke-width="2.4"/></g><circle cx="32" cy="32" r="19" fill="url(#gold)"/><g clip-path="url(#hc-clip)"><rect class="hc-sheen" x="11" y="13" width="42" height="38" fill="url(#hc-sheen)"/></g><path d="M37.3 24v10.6a5.35 5.35 0 0 1-10.7 0" fill="none" stroke="#5a34d8" stroke-width="5.2" stroke-linecap="round"/><g class="hc-orb"><circle class="hc-dot" cx="32" cy="32" r="3.2" fill="#F2C568"/></g></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span>
       <span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span>
     </div>
     <div class="m-amt" data-amt><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
@@ -599,39 +664,15 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     <div class="m-panel" data-panel="chart"><div class="m-bars" data-bars><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
     <div class="m-panel" data-panel="calendar" hidden><div class="m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy">7</span><span class="dy">8</span><span class="dy">9</span><span class="dy has paid">10</span><span class="dy">11</span><span class="dy">12</span><span class="dy">13</span><span class="dy has paid">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span><span class="dy has paid">18</span><span class="dy">19</span><span class="dy">20</span><span class="dy has sel">21</span><span class="dy">22</span><span class="dy">23</span><span class="dy">24</span><span class="dy has">25</span><span class="dy">26</span><span class="dy">27</span></div></div>
   </div></div></div></div>
-          <div class="duo-cast" aria-hidden="true"></div>
-        </div>
-        <div class="duo-leaf">
-          <div class="duo-half duo-front duo-in" aria-hidden="true">
-            <div class="duo-scr"><div class="duo-pad"><div class="m-alert"><span>✦</span><span><span lang="tr">Juno Uyarısı: 1 zam · 1 biten deneme</span><span lang="en">Juno Alert: 1 hike · 1 ending trial</span></span></div><div class="m-surf">
-    <div class="m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-    <div class="m-rows">
-    <div class="m-row">
-      <div class="m-ico" style="background:#d4537e">M</div>
-      <div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div>
-      <span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span>
-    </div>
-    <div class="m-row">
-      <div class="m-ico" style="background:#378add">B</div>
-      <div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div>
-      <span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span>
-    </div>
-    <div class="m-row">
-      <div class="m-ico" style="background:#5546c9">Y</div>
-      <div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div>
-      <span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span>
-    </div>
-  </div>
-  </div></div></div>
             <div class="duo-shade" aria-hidden="true"></div>
           </div>
           <div class="duo-half duo-back">
-            <div class="duo-scr"><div class="duo-pad">
+            <div class="duo-scr"><i class="duo-cam" aria-hidden="true"></i><div class="duo-pad">
               <div class="statusbar" aria-hidden="true"><span>9:41</span><div class="notch"></div><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div>
               <div class="m-one"><div class="m-hero">
     <svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
     <div class="m-top">
-      <span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="hc-orb"><ellipse cx="32" cy="32" rx="30" ry="11.4" fill="none" stroke="#8072ec" stroke-width="2.4"/></g><circle cx="32" cy="32" r="19" fill="url(#gold)"/><g clip-path="url(#hc-clip)"><rect class="hc-sheen" x="11" y="13" width="42" height="38" fill="url(#hc-sheen)"/></g><path d="M37.3 22.2v10.6a5.35 5.35 0 0 1-10.7 0" fill="none" stroke="#5a34d8" stroke-width="5.2" stroke-linecap="round"/><g class="hc-orb"><circle class="hc-dot" cx="32" cy="32" r="3.2" fill="#F2C568"/></g></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span>
+      <span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="hc-orb"><ellipse cx="32" cy="32" rx="30" ry="11.4" fill="none" stroke="#8072ec" stroke-width="2.4"/></g><circle cx="32" cy="32" r="19" fill="url(#gold)"/><g clip-path="url(#hc-clip)"><rect class="hc-sheen" x="11" y="13" width="42" height="38" fill="url(#hc-sheen)"/></g><path d="M37.3 24v10.6a5.35 5.35 0 0 1-10.7 0" fill="none" stroke="#5a34d8" stroke-width="5.2" stroke-linecap="round"/><g class="hc-orb"><circle class="hc-dot" cx="32" cy="32" r="3.2" fill="#F2C568"/></g></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span>
       <span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span>
     </div>
     <div class="m-amt" data-amt><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
@@ -663,6 +704,7 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     </div>
     </div>
             </div></div>
+            <i class="duo-key" aria-hidden="true"></i>
             <div class="duo-spine" aria-hidden="true"></div>
             <div class="duo-shade" aria-hidden="true"></div>
           </div>
@@ -817,9 +859,8 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     <div class="wid-panel" data-wid-panel="home" data-on="true">
       <div class="wid-home">
         <div class="w-card">
-          <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Yarın</span><span lang="en">Tomorrow</span></span></div>
-          <div class="w-tile" style="background:#d4537e" aria-hidden="true">M</div>
-          <div><div class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></div><div class="w-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></div></div>
+          <div class="w-bar"><i class="w-tile" style="background:#d4537e" aria-hidden="true">M</i><span class="w-when"><span lang="tr">Yarın</span><span lang="en">Tomorrow</span></span></div>
+          <div><div class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></div><div class="w-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></div><div class="w-sub"><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></div><div class="w-sub"><span lang="tr">Sonra: Bulutum Depo</span><span lang="en">Next: Cloud Storage</span></div></div>
         </div>
         <div class="w-card">
           <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Aralık</span><span lang="en">December</span></span></div>
@@ -857,212 +898,11 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
 
 <section class="section" id="surfaces" aria-labelledby="h-surf">
   <div class="sec-head">
-    <p class="sec-kicker"><span lang="tr">Yakından bak</span><span lang="en">A closer look</span></p>
-    <h2 id="h-surf"><span lang="tr">Bir makbuzdan tüm ayına</span><span lang="en">From one receipt to your whole month</span></h2>
-    <p class="sec-sub"><span lang="tr">Kaydır; ekranlar anlatsın.</span><span lang="en">Scroll, and let the screens explain.</span></p>
+    <p class="sec-kicker"><span lang="tr">Neler yapar</span><span lang="en">What it does</span></p>
+    <h2 id="h-surf"><span lang="tr">Takibi Juno yapar, sen sadece bakarsın</span><span lang="en">Juno keeps track, you just take a look</span></h2>
+    <p class="sec-sub"><span lang="tr">Altı kısa sahne, kaydırdıkça.</span><span lang="en">Six short scenes, as you scroll.</span></p>
   </div>
-  <div class="story" id="craft-story"><div class="st-layout"><ol class="st-steps"><li class="st-step"><div class="st-copy"><p class="st-n">01</p><h3><span lang="tr">Mailinden bulur.</span><span lang="en">Found in your mail.</span></h3><p><span lang="tr">Makbuz mailin cihazında okunur, ödeme listene kendiliğinden düşer.</span><span lang="en">The receipt is read on your device and the payment drops into your list.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:0;--qt1:0;--qt2:0;--qk:0;--qsel:0;--qsh:0;--qpr:0;--qrn:0;--qsp:0;--qsx:0;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-home">
-    <div class="sp-dimmable">
-      <div class="m-hero sp-card"><svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
-        <div class="m-top"><span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span><span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span></div>
-        <div class="m-amt"><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
-        <div class="m-est sp-est"><span lang="tr">Tahmini toplam · günlük kurla</span><span lang="en">Estimated total · daily rates</span></div>
-        <div class="m-tiles">
-          <div class="m-tile sp-t1"><small><span lang="tr">Ödendi</span><span lang="en">Paid</span></small><b><span lang="tr">≈ ₺960,00</span><span lang="en">≈ ₺960.00</span></b></div>
-          <div class="m-tile sp-t2"><small><span lang="tr">Kalan</span><span lang="en">Remaining</span></small><b><span lang="tr">≈ ₺1.558,66</span><span lang="en">≈ ₺1,558.66</span></b></div>
-        </div>
-      </div>
-      <div class="sp-switch"><i class="sp-pill"></i><span><span lang="tr">Grafik</span><span lang="en">Chart</span></span><span><span lang="tr">Takvim</span><span lang="en">Calendar</span></span></div>
-      <div class="sp-viz">
-        <div class="sp-chart"><div class="m-bars"><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
-        <div class="sp-cal m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy has paid"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy has paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy has paid"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy has paid"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy"><b>20</b></span><span class="dy has"><i class="sp-sel"></i><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy has"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy has"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div>
-      </div>
-      <div class="sp-lhead m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-      <div class="m-row sp-row sp-r2"><div class="m-ico" style="background:#378add">B</div><div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div><span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      <div class="m-row sp-row sp-r3"><div class="m-ico" style="background:#5546c9">Y</div><div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div><span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span></div>
-    </div>
-    <div class="m-row sp-row sp-r1"><i class="sp-glow"></i><div class="m-ico" style="background:#d4537e">M</div><div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div><span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-  </div><div class="sp-tabs"><i class="sp-tabhl"></i>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span lang="tr">Bu ay</span><span lang="en">Month</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span lang="tr">Ödemeler</span><span lang="en">Payments</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14l-1.5 9h-11zM9 10V7a3 3 0 0 1 6 0v3"/></svg><span lang="tr">Harcama</span><span lang="en">Spending</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg><span lang="tr">Ayarlar</span><span lang="en">Settings</span></span>
-  </div></div></div></div></div></li><li class="st-step"><div class="st-copy"><p class="st-n">02</p><h3><span lang="tr">Ayı baştan gör.</span><span lang="en">Know what's ahead.</span></h3><p><span lang="tr">Ay toplamı, ödenen ve kalan tek kartta.</span><span lang="en">Month total, paid and remaining on one card.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:1;--qt1:1;--qt2:1;--qk:0;--qsel:0;--qsh:0;--qpr:0;--qrn:0;--qsp:0;--qsx:0;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-home">
-    <div class="sp-dimmable">
-      <div class="m-hero sp-card"><svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
-        <div class="m-top"><span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span><span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span></div>
-        <div class="m-amt"><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
-        <div class="m-est sp-est"><span lang="tr">Tahmini toplam · günlük kurla</span><span lang="en">Estimated total · daily rates</span></div>
-        <div class="m-tiles">
-          <div class="m-tile sp-t1"><small><span lang="tr">Ödendi</span><span lang="en">Paid</span></small><b><span lang="tr">≈ ₺960,00</span><span lang="en">≈ ₺960.00</span></b></div>
-          <div class="m-tile sp-t2"><small><span lang="tr">Kalan</span><span lang="en">Remaining</span></small><b><span lang="tr">≈ ₺1.558,66</span><span lang="en">≈ ₺1,558.66</span></b></div>
-        </div>
-      </div>
-      <div class="sp-switch"><i class="sp-pill"></i><span><span lang="tr">Grafik</span><span lang="en">Chart</span></span><span><span lang="tr">Takvim</span><span lang="en">Calendar</span></span></div>
-      <div class="sp-viz">
-        <div class="sp-chart"><div class="m-bars"><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
-        <div class="sp-cal m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy has paid"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy has paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy has paid"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy has paid"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy"><b>20</b></span><span class="dy has"><i class="sp-sel"></i><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy has"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy has"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div>
-      </div>
-      <div class="sp-lhead m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-      <div class="m-row sp-row sp-r2"><div class="m-ico" style="background:#378add">B</div><div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div><span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      <div class="m-row sp-row sp-r3"><div class="m-ico" style="background:#5546c9">Y</div><div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div><span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span></div>
-    </div>
-    <div class="m-row sp-row sp-r1"><i class="sp-glow"></i><div class="m-ico" style="background:#d4537e">M</div><div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div><span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-  </div><div class="sp-tabs"><i class="sp-tabhl"></i>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span lang="tr">Bu ay</span><span lang="en">Month</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span lang="tr">Ödemeler</span><span lang="en">Payments</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14l-1.5 9h-11zM9 10V7a3 3 0 0 1 6 0v3"/></svg><span lang="tr">Harcama</span><span lang="en">Spending</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg><span lang="tr">Ayarlar</span><span lang="en">Settings</span></span>
-  </div></div></div></div></div></li><li class="st-step"><div class="st-copy"><p class="st-n">03</p><h3><span lang="tr">Ne zaman, tam burada.</span><span lang="en">See when it's due.</span></h3><p><span lang="tr">Grafikten takvime geç; her ödeme kendi gününde.</span><span lang="en">Switch from chart to calendar; every payment sits on its day.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:1;--qt1:1;--qt2:1;--qk:1;--qsel:1;--qsh:0;--qpr:0;--qrn:0;--qsp:0;--qsx:0;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-home">
-    <div class="sp-dimmable">
-      <div class="m-hero sp-card"><svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
-        <div class="m-top"><span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span><span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span></div>
-        <div class="m-amt"><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
-        <div class="m-est sp-est"><span lang="tr">Tahmini toplam · günlük kurla</span><span lang="en">Estimated total · daily rates</span></div>
-        <div class="m-tiles">
-          <div class="m-tile sp-t1"><small><span lang="tr">Ödendi</span><span lang="en">Paid</span></small><b><span lang="tr">≈ ₺960,00</span><span lang="en">≈ ₺960.00</span></b></div>
-          <div class="m-tile sp-t2"><small><span lang="tr">Kalan</span><span lang="en">Remaining</span></small><b><span lang="tr">≈ ₺1.558,66</span><span lang="en">≈ ₺1,558.66</span></b></div>
-        </div>
-      </div>
-      <div class="sp-switch"><i class="sp-pill"></i><span><span lang="tr">Grafik</span><span lang="en">Chart</span></span><span><span lang="tr">Takvim</span><span lang="en">Calendar</span></span></div>
-      <div class="sp-viz">
-        <div class="sp-chart"><div class="m-bars"><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
-        <div class="sp-cal m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy has paid"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy has paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy has paid"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy has paid"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy"><b>20</b></span><span class="dy has"><i class="sp-sel"></i><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy has"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy has"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div>
-      </div>
-      <div class="sp-lhead m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-      <div class="m-row sp-row sp-r2"><div class="m-ico" style="background:#378add">B</div><div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div><span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      <div class="m-row sp-row sp-r3"><div class="m-ico" style="background:#5546c9">Y</div><div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div><span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span></div>
-    </div>
-    <div class="m-row sp-row sp-r1"><i class="sp-glow"></i><div class="m-ico" style="background:#d4537e">M</div><div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div><span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-  </div><div class="sp-tabs"><i class="sp-tabhl"></i>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span lang="tr">Bu ay</span><span lang="en">Month</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span lang="tr">Ödemeler</span><span lang="en">Payments</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14l-1.5 9h-11zM9 10V7a3 3 0 0 1 6 0v3"/></svg><span lang="tr">Harcama</span><span lang="en">Spending</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg><span lang="tr">Ayarlar</span><span lang="en">Settings</span></span>
-  </div></div></div></div></div></li><li class="st-step"><div class="st-copy"><p class="st-n">04</p><h3><span lang="tr">Zammı kaçırma.</span><span lang="en">Catch the change.</span></h3><p><span lang="tr">Zam işaretlenir; yenileme kapanınca ne zamana kadar kullanabileceğin görünür.</span><span lang="en">Price rises are flagged; once renewal is off, you see how long access lasts.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:1;--qt1:1;--qt2:1;--qk:1;--qsel:1;--qsh:1;--qpr:1;--qrn:1;--qsp:0;--qsx:0;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-dim"></div><div class="sp-sheet"><div class="sp-grab"></div>
-    <div class="sp-dh">
-      <div class="sp-dh-top"><div class="m-ico">M</div><div><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Abonelik · Aylık</span><span lang="en">Subscription · Monthly</span></small></div></div>
-      <div class="sp-dh-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span><small><span lang="tr">/ ay</span><span lang="en">/ mo</span></small><span class="sp-up"><span lang="tr">▲ %20</span><span lang="en">▲ 20%</span></span></div>
-    </div>
-    <div class="m-alert sp-flag"><span>▲</span><span><span lang="tr">21 Ara itibarıyla zam: ₺49,99 → ₺59,99 (+%20)</span><span lang="en">Price rise from Dec 21: ₺49.99 → ₺59.99 (+20%)</span></span></div>
-    <div class="sp-status">
-      <div class="sp-sa"><b><span lang="tr">Sonraki ödeme</span><span lang="en">Next payment</span></b><span lang="tr">21 Ara Pazartesi · </span><span lang="en">Mon, Dec 21 · </span><span lang="tr">₺59,99</span><span lang="en">₺59.99</span><br>Visa ••0001</div>
-      <div class="sp-sr"><b><span lang="tr">Yenileme kapalı</span><span lang="en">Renewal off</span></b><span lang="tr">21 Ara tarihine kadar kullanabilirsin.</span><span lang="en">You can use it until Dec 21.</span><br><span class="sp-gold"><span lang="tr">1 gün kaldı · Yenilenmeyecek.</span><span lang="en">1 day left · Won't renew.</span></span></div>
-    </div>
-    <div class="sp-list">
-      <div class="sp-li"><span><span lang="tr">Hatırlatma ayarı</span><span lang="en">Reminder</span></span><span><span lang="tr">1 gün önce</span><span lang="en">1 day before</span></span></div>
-      <div class="sp-li"><span><span lang="tr">Nasıl iptal edilir</span><span lang="en">How to cancel</span></span><span>›</span></div>
-      <div class="sp-li"><span><span lang="tr">Geçmiş · 8 ödeme</span><span lang="en">History · 8 payments</span></span><span>›</span></div>
-    </div>
-  </div></div></div></div></div></li><li class="st-step"><div class="st-copy"><p class="st-n">05</p><h3><span lang="tr">Nereye gittiğini gör.</span><span lang="en">See where it goes.</span></h3><p><span lang="tr">Sipariş mailleri yemek, market ve alışverişe ayrılır.</span><span lang="en">Order mails split into food, groceries and shopping.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:1;--qt1:1;--qt2:1;--qk:1;--qsel:1;--qsh:1;--qpr:1;--qrn:1;--qsp:1;--qsx:1;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-spend">
-    <div class="sp-title"><span lang="tr">Harcamalar</span><span lang="en">Spending</span></div>
-    <div class="sp-sc"><small><span lang="tr">Aralık harcaması</span><span lang="en">December spending</span></small><b><span lang="tr">₺3.840,50</span><span lang="en">₺3,840.50</span></b></div>
-    <div class="sp-chartbox"><div class="sp-cap"><span lang="tr">Son 6 ay</span><span lang="en">Last 6 months</span></div><div class="sp-sbars"><div class="sp-col dim"><i class="sp-one" style="height:104.0px"></i><i class="sp-seg s1" style="height:45.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:37.0px;background:#299e73"></i><i class="sp-seg s3" style="height:22.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:90.3px"></i><i class="sp-seg s1" style="height:39.3px;background:#ed733d"></i><i class="sp-seg s2" style="height:33.0px;background:#299e73"></i><i class="sp-seg s3" style="height:18.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:113.0px"></i><i class="sp-seg s1" style="height:48.7px;background:#ed733d"></i><i class="sp-seg s2" style="height:40.7px;background:#299e73"></i><i class="sp-seg s3" style="height:23.7px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:98.3px"></i><i class="sp-seg s1" style="height:43.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:35.3px;background:#299e73"></i><i class="sp-seg s3" style="height:20.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:119.3px"></i><i class="sp-seg s1" style="height:50.3px;background:#ed733d"></i><i class="sp-seg s2" style="height:43.0px;background:#299e73"></i><i class="sp-seg s3" style="height:26.0px;background:#7a6cf0"></i></div><div class="sp-col"><i class="sp-one" style="height:128.0px"></i><i class="sp-seg s1" style="height:54.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:46.8px;background:#299e73"></i><i class="sp-seg s3" style="height:27.2px;background:#7a6cf0"></i></div></div><div class="sp-months"><span><span lang="tr">Tem</span><span lang="en">Jul</span></span><span><span lang="tr">Ağu</span><span lang="en">Aug</span></span><span><span lang="tr">Eyl</span><span lang="en">Sep</span></span><span><span lang="tr">Eki</span><span lang="en">Oct</span></span><span><span lang="tr">Kas</span><span lang="en">Nov</span></span><span><b><span lang="tr">Ara</span><span lang="en">Dec</span></b></span></div></div>
-    <div class="sp-leg"><div><i style="background:#ed733d"></i><span lang="tr">Yemek</span><span lang="en">Food</span><b><span lang="tr">₺1.620,40</span><span lang="en">₺1,620.40</span></b></div><div><i style="background:#299e73"></i><span lang="tr">Market</span><span lang="en">Groceries</span><b><span lang="tr">₺1.405,10</span><span lang="en">₺1,405.10</span></b></div><div><i style="background:#7a6cf0"></i><span lang="tr">Alışveriş</span><span lang="en">Shopping</span><b><span lang="tr">₺815,00</span><span lang="en">₺815.00</span></b></div></div>
-  </div><div class="sp-tabs"><i class="sp-tabhl"></i>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span lang="tr">Bu ay</span><span lang="en">Month</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span lang="tr">Ödemeler</span><span lang="en">Payments</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14l-1.5 9h-11zM9 10V7a3 3 0 0 1 6 0v3"/></svg><span lang="tr">Harcama</span><span lang="en">Spending</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg><span lang="tr">Ayarlar</span><span lang="en">Settings</span></span>
-  </div></div></div></div></div></li><li class="st-step"><div class="st-copy"><p class="st-n">06</p><h3><span lang="tr">Bir bakış yeter.</span><span lang="en">One glance.</span></h3><p><span lang="tr">Sıradaki ödeme Ana Ekran'da ve Kilitli Ekran'da.</span><span lang="en">The next payment, on your Home Screen and Lock Screen.</span></p></div>
-<div class="st-shot" aria-hidden="true"><div class="sp" style="--qm:1;--qc:1;--qt1:1;--qt2:1;--qk:1;--qsel:1;--qsh:1;--qpr:1;--qrn:1;--qsp:1;--qsx:1;--qhs:1;--qlk:1" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"></div><div class="sp-hs"><div class="sp-dock"></div><i class="sp-ic" style="left:152px;top:52px;opacity:0.55"></i><i class="sp-ic" style="left:214px;top:52px;opacity:0.70"></i><i class="sp-ic" style="left:152px;top:114px;opacity:0.85"></i><i class="sp-ic" style="left:214px;top:114px;opacity:0.55"></i><i class="sp-ic" style="left:22px;top:196px;opacity:0.70"></i><i class="sp-ic" style="left:84px;top:196px;opacity:0.85"></i><i class="sp-ic" style="left:146px;top:196px;opacity:0.55"></i><i class="sp-ic" style="left:208px;top:196px;opacity:0.70"></i><i class="sp-ic" style="left:22px;top:266px;opacity:0.85"></i><i class="sp-ic" style="left:84px;top:266px;opacity:0.55"></i><i class="sp-ic" style="left:146px;top:266px;opacity:0.70"></i><i class="sp-ic" style="left:208px;top:266px;opacity:0.85"></i><i class="sp-ic" style="left:22px;top:531px;opacity:0.55"></i><i class="sp-ic" style="left:84px;top:531px;opacity:0.70"></i><i class="sp-ic" style="left:146px;top:531px;opacity:0.85"></i><i class="sp-ic" style="left:208px;top:531px;opacity:0.55"></i>
-    <div class="w-card sp-ws">
-      <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Yarın</span><span lang="en">Tomorrow</span></span></div>
-      <div class="w-tile" style="background:#d4537e">M</div>
-      <div><div class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></div><div class="w-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></div></div>
-    </div>
-    <div class="w-card sp-wm">
-      <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Aralık</span><span lang="en">December</span></span></div>
-      <div>
-        <div class="w-row"><span class="w-tile" style="background:#d4537e">M</span><span class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></span><span class="w-ramt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-        <div class="w-row"><span class="w-tile" style="background:#378add">B</span><span class="w-name"><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></span><span class="w-ramt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      </div>
-      <div class="w-total"><span><span lang="tr">Bu ay</span><span lang="en">This month</span></span><b><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></b></div>
-    </div>
-  </div><div class="sp-lock">
-    <div class="ls-date"><span lang="tr">Pazar, 20 Aralık</span><span lang="en">Sunday, December 20</span></div>
-    <div class="ls-line"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span><span lang="tr">Ritim Müzik · yarın</span><span lang="en">Rhythm Music · tomorrow</span></span></div>
-    <div class="ls-time">09:41</div>
-    <div class="ls-rect"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><div><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Yarın · </span><span lang="en">Tomorrow · </span><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></small></div></div>
-    <i class="sp-handle"></i>
-  </div></div></div></div></li></ol><div class="st-sticky" aria-hidden="true"><div class="sp" style="--qm:0;--qc:0;--qt1:0;--qt2:0;--qk:0;--qsel:0;--qsh:0;--qpr:0;--qrn:0;--qsp:0;--qsx:0;--qhs:0;--qlk:0" aria-hidden="true"><div class="sp-scr"><div class="sp-sb"><span>9:41</span><i class="sp-island"></i><span class="sb-icons"><svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="2.2" height="4" rx=".8"/><rect x="3.4" y="4" width="2.2" height="6" rx=".8"/><rect x="6.8" y="2" width="2.2" height="8" rx=".8"/><rect x="10.2" y="0" width="2.2" height="10" rx=".8"/></svg><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x=".8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.8" height="4.8" rx="1" fill="currentColor" stroke="none"/><path d="M16.4 3.4v3.2" stroke-linecap="round"/></svg></span></div><div class="sp-app"><div class="sp-home">
-    <div class="sp-dimmable">
-      <div class="m-hero sp-card"><svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
-        <div class="m-top"><span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span><span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span></div>
-        <div class="m-amt" data-st="amt"><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></div>
-        <div class="m-est sp-est"><span lang="tr">Tahmini toplam · günlük kurla</span><span lang="en">Estimated total · daily rates</span></div>
-        <div class="m-tiles">
-          <div class="m-tile sp-t1"><small><span lang="tr">Ödendi</span><span lang="en">Paid</span></small><b data-st="paid"><span lang="tr">≈ ₺960,00</span><span lang="en">≈ ₺960.00</span></b></div>
-          <div class="m-tile sp-t2"><small><span lang="tr">Kalan</span><span lang="en">Remaining</span></small><b data-st="rem"><span lang="tr">≈ ₺1.558,66</span><span lang="en">≈ ₺1,558.66</span></b></div>
-        </div>
-      </div>
-      <div class="sp-switch"><i class="sp-pill"></i><span><span lang="tr">Grafik</span><span lang="en">Chart</span></span><span><span lang="tr">Takvim</span><span lang="en">Calendar</span></span></div>
-      <div class="sp-viz">
-        <div class="sp-chart"><div class="m-bars"><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
-        <div class="sp-cal m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy has paid"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy has paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy has paid"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy has paid"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy"><b>20</b></span><span class="dy has"><i class="sp-sel"></i><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy has"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy has"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div>
-      </div>
-      <div class="sp-lhead m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-      <div class="m-row sp-row sp-r2"><div class="m-ico" style="background:#378add">B</div><div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div><span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      <div class="m-row sp-row sp-r3"><div class="m-ico" style="background:#5546c9">Y</div><div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div><span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">$20.00</span></span></div>
-    </div>
-    <div class="m-row sp-row sp-r1"><i class="sp-glow"></i><div class="m-ico" style="background:#d4537e">M</div><div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +20% hike · Tomorrow</span></small></div><span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-  </div><div class="sp-spend">
-    <div class="sp-title"><span lang="tr">Harcamalar</span><span lang="en">Spending</span></div>
-    <div class="sp-sc"><small><span lang="tr">Aralık harcaması</span><span lang="en">December spending</span></small><b><span lang="tr">₺3.840,50</span><span lang="en">₺3,840.50</span></b></div>
-    <div class="sp-chartbox"><div class="sp-cap"><span lang="tr">Son 6 ay</span><span lang="en">Last 6 months</span></div><div class="sp-sbars"><div class="sp-col dim"><i class="sp-one" style="height:104.0px"></i><i class="sp-seg s1" style="height:45.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:37.0px;background:#299e73"></i><i class="sp-seg s3" style="height:22.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:90.3px"></i><i class="sp-seg s1" style="height:39.3px;background:#ed733d"></i><i class="sp-seg s2" style="height:33.0px;background:#299e73"></i><i class="sp-seg s3" style="height:18.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:113.0px"></i><i class="sp-seg s1" style="height:48.7px;background:#ed733d"></i><i class="sp-seg s2" style="height:40.7px;background:#299e73"></i><i class="sp-seg s3" style="height:23.7px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:98.3px"></i><i class="sp-seg s1" style="height:43.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:35.3px;background:#299e73"></i><i class="sp-seg s3" style="height:20.0px;background:#7a6cf0"></i></div><div class="sp-col dim"><i class="sp-one" style="height:119.3px"></i><i class="sp-seg s1" style="height:50.3px;background:#ed733d"></i><i class="sp-seg s2" style="height:43.0px;background:#299e73"></i><i class="sp-seg s3" style="height:26.0px;background:#7a6cf0"></i></div><div class="sp-col"><i class="sp-one" style="height:128.0px"></i><i class="sp-seg s1" style="height:54.0px;background:#ed733d"></i><i class="sp-seg s2" style="height:46.8px;background:#299e73"></i><i class="sp-seg s3" style="height:27.2px;background:#7a6cf0"></i></div></div><div class="sp-months"><span><span lang="tr">Tem</span><span lang="en">Jul</span></span><span><span lang="tr">Ağu</span><span lang="en">Aug</span></span><span><span lang="tr">Eyl</span><span lang="en">Sep</span></span><span><span lang="tr">Eki</span><span lang="en">Oct</span></span><span><span lang="tr">Kas</span><span lang="en">Nov</span></span><span><b><span lang="tr">Ara</span><span lang="en">Dec</span></b></span></div></div>
-    <div class="sp-leg"><div><i style="background:#ed733d"></i><span lang="tr">Yemek</span><span lang="en">Food</span><b><span lang="tr">₺1.620,40</span><span lang="en">₺1,620.40</span></b></div><div><i style="background:#299e73"></i><span lang="tr">Market</span><span lang="en">Groceries</span><b><span lang="tr">₺1.405,10</span><span lang="en">₺1,405.10</span></b></div><div><i style="background:#7a6cf0"></i><span lang="tr">Alışveriş</span><span lang="en">Shopping</span><b><span lang="tr">₺815,00</span><span lang="en">₺815.00</span></b></div></div>
-  </div><div class="sp-tabs"><i class="sp-tabhl"></i>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span lang="tr">Bu ay</span><span lang="en">Month</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span lang="tr">Ödemeler</span><span lang="en">Payments</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14l-1.5 9h-11zM9 10V7a3 3 0 0 1 6 0v3"/></svg><span lang="tr">Harcama</span><span lang="en">Spending</span></span>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg><span lang="tr">Ayarlar</span><span lang="en">Settings</span></span>
-  </div><div class="sp-dim"></div><div class="sp-sheet"><div class="sp-grab"></div>
-    <div class="sp-dh">
-      <div class="sp-dh-top"><div class="m-ico">M</div><div><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Abonelik · Aylık</span><span lang="en">Subscription · Monthly</span></small></div></div>
-      <div class="sp-dh-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span><small><span lang="tr">/ ay</span><span lang="en">/ mo</span></small><span class="sp-up"><span lang="tr">▲ %20</span><span lang="en">▲ 20%</span></span></div>
-    </div>
-    <div class="m-alert sp-flag"><span>▲</span><span><span lang="tr">21 Ara itibarıyla zam: ₺49,99 → ₺59,99 (+%20)</span><span lang="en">Price rise from Dec 21: ₺49.99 → ₺59.99 (+20%)</span></span></div>
-    <div class="sp-status">
-      <div class="sp-sa"><b><span lang="tr">Sonraki ödeme</span><span lang="en">Next payment</span></b><span lang="tr">21 Ara Pazartesi · </span><span lang="en">Mon, Dec 21 · </span><span lang="tr">₺59,99</span><span lang="en">₺59.99</span><br>Visa ••0001</div>
-      <div class="sp-sr"><b><span lang="tr">Yenileme kapalı</span><span lang="en">Renewal off</span></b><span lang="tr">21 Ara tarihine kadar kullanabilirsin.</span><span lang="en">You can use it until Dec 21.</span><br><span class="sp-gold"><span lang="tr">1 gün kaldı · Yenilenmeyecek.</span><span lang="en">1 day left · Won't renew.</span></span></div>
-    </div>
-    <div class="sp-list">
-      <div class="sp-li"><span><span lang="tr">Hatırlatma ayarı</span><span lang="en">Reminder</span></span><span><span lang="tr">1 gün önce</span><span lang="en">1 day before</span></span></div>
-      <div class="sp-li"><span><span lang="tr">Nasıl iptal edilir</span><span lang="en">How to cancel</span></span><span>›</span></div>
-      <div class="sp-li"><span><span lang="tr">Geçmiş · 8 ödeme</span><span lang="en">History · 8 payments</span></span><span>›</span></div>
-    </div>
-  </div><div class="sp-mail">
-    <div class="sp-mh"><span class="sp-av">M</span><div><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Gelen kutusu · 09:12</span><span lang="en">Inbox · 09:12</span></small></div></div>
-    <div class="sp-subj"><span lang="tr">Ödeme makbuzun</span><span lang="en">Your payment receipt</span></div>
-    <div class="sp-ml"><span><span lang="tr">Premium · Aylık</span><span lang="en">Premium · Monthly</span></span><b><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></b></div>
-    <div class="sp-ml"><span><span lang="tr">Sonraki yenileme</span><span lang="en">Next renewal</span></span><b><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></b></div>
-    <span class="sp-found">✦ <span lang="tr">Juno buldu</span><span lang="en">Found by Juno</span></span>
-  </div></div><div class="sp-hs"><div class="sp-dock"></div><i class="sp-ic" style="left:152px;top:52px;opacity:0.55"></i><i class="sp-ic" style="left:214px;top:52px;opacity:0.70"></i><i class="sp-ic" style="left:152px;top:114px;opacity:0.85"></i><i class="sp-ic" style="left:214px;top:114px;opacity:0.55"></i><i class="sp-ic" style="left:22px;top:196px;opacity:0.70"></i><i class="sp-ic" style="left:84px;top:196px;opacity:0.85"></i><i class="sp-ic" style="left:146px;top:196px;opacity:0.55"></i><i class="sp-ic" style="left:208px;top:196px;opacity:0.70"></i><i class="sp-ic" style="left:22px;top:266px;opacity:0.85"></i><i class="sp-ic" style="left:84px;top:266px;opacity:0.55"></i><i class="sp-ic" style="left:146px;top:266px;opacity:0.70"></i><i class="sp-ic" style="left:208px;top:266px;opacity:0.85"></i><i class="sp-ic" style="left:22px;top:531px;opacity:0.55"></i><i class="sp-ic" style="left:84px;top:531px;opacity:0.70"></i><i class="sp-ic" style="left:146px;top:531px;opacity:0.85"></i><i class="sp-ic" style="left:208px;top:531px;opacity:0.55"></i>
-    <div class="w-card sp-ws">
-      <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Yarın</span><span lang="en">Tomorrow</span></span></div>
-      <div class="w-tile" style="background:#d4537e">M</div>
-      <div><div class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></div><div class="w-amt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></div></div>
-    </div>
-    <div class="w-card sp-wm">
-      <div class="w-bar"><b><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</b><span><span lang="tr">Aralık</span><span lang="en">December</span></span></div>
-      <div>
-        <div class="w-row"><span class="w-tile" style="background:#d4537e">M</span><span class="w-name"><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></span><span class="w-ramt"><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></span></div>
-        <div class="w-row"><span class="w-tile" style="background:#378add">B</span><span class="w-name"><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></span><span class="w-ramt"><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></span></div>
-      </div>
-      <div class="w-total"><span><span lang="tr">Bu ay</span><span lang="en">This month</span></span><b><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ ₺2,518.66</span></b></div>
-    </div>
-  </div><div class="sp-lock">
-    <div class="ls-date"><span lang="tr">Pazar, 20 Aralık</span><span lang="en">Sunday, December 20</span></div>
-    <div class="ls-line"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span><span lang="tr">Ritim Müzik · yarın</span><span lang="en">Rhythm Music · tomorrow</span></span></div>
-    <div class="ls-time">09:41</div>
-    <div class="ls-rect"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><div><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Yarın · </span><span lang="en">Tomorrow · </span><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></small></div></div>
-    <i class="sp-handle"></i>
-  </div></div></div></div></div></div>
+  <div class="story" id="story"><ol class="sy-static"><li class="sy-item"><div class="sy-tx"><p class="sy-n">01</p><h3><span lang="tr">Mailinde zaten var.</span><span lang="en">Your inbox already knows.</span></h3><p class="sy-s"><span lang="tr">Juno makbuzları bulur ve ödemeye çevirir; sıradan mailler olduğu gibi kalır. Hepsi cihazında okunur.</span><span lang="en">Juno finds the receipts and turns them into payments; ordinary mail is left alone. It is all read on your device.</span></p><p class="sy-num"><span lang="tr">7 mail · 3 ödeme</span><span lang="en">7 emails · 3 payments</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:0;--gr:0" aria-hidden="true"><div class="sy-o sy-env" style="--x:235;--y:42.02;--s:0.94;--o:0.14;--r:4"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Haftalık Bülten</span><span lang="en">Weekly Digest</span></b><small><span lang="tr">Bu haftanın seçkileri</span><span lang="en">This week's picks</span></small></div><div class="sy-o sy-env" style="--x:560;--y:198.02;--s:0.94;--o:0.14;--r:6"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Ekip</span><span lang="en">Team</span></b><small><span lang="tr">Toplantı notları</span><span lang="en">Meeting notes</span></small></div><div class="sy-o sy-env" style="--x:70;--y:283.02;--s:0.94;--o:0.14;--r:5"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></b><small><span lang="tr">12 yeni anı</span><span lang="en">12 new memories</span></small></div><div class="sy-o sy-env" style="--x:450;--y:340.02;--s:0.94;--o:0.14;--r:3"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Etkinlik</span><span lang="en">Events</span></b><small><span lang="tr">Cumartesi daveti</span><span lang="en">Saturday invite</span></small></div><div class="sy-o sy-tile" style="--x:40;--y:40;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#2fa37a">E</i><small><span lang="tr">10 Ara</span><span lang="en">Dec 10</span></small><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div><div class="sy-o sy-tile" style="--x:420;--y:52;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><small><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></small><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div><div class="sy-o sy-tile" style="--x:262;--y:226;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#378add">B</i><small><span lang="tr">25 Ara</span><span lang="en">Dec 25</span></small><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong></div><div class="sy-o sy-pill" style="--x:230;--y:400;--s:1;--o:1;--r:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><em><span lang="tr">Cihazında okunur</span><span lang="en">Read on your device</span></em></div></div></div></li><li class="sy-item"><div class="sy-tx"><p class="sy-n">02</p><h3><span lang="tr">Ayın toplamı tek sayıda.</span><span lang="en">One number for the month.</span></h3><p class="sy-s"><span lang="tr">Bütün ödemeler tek bir toplamda; ne kadarı ödendi, ne kadarı kaldı, bir bakışta.</span><span lang="en">Every payment adds up to one total, split into what is paid and what is still to come.</span></p><p class="sy-num"><span lang="tr">%70 ödendi · %30 kaldı</span><span lang="en">70% paid · 30% to go</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:0;--gr:0" aria-hidden="true"><div class="sy-o sy-band sy-bp" style="--x:42;--y:330;--s:1;--o:1;--r:0"><i class="sy-bar" style="width:43.592em"><em><span lang="tr">%70</span><span lang="en">70%</span></em></i><small><span lang="tr">Ödendi ₺449,90</span><span lang="en">Paid ₺449.90</span></small></div><div class="sy-o sy-band sy-br" style="--x:493.92;--y:330;--s:1;--o:1;--r:0"><i class="sy-bar" style="width:18.408em"><em><span lang="tr">%30</span><span lang="en">30%</span></em></i><small><span lang="tr">Kalan ₺189,98</span><span lang="en">Remaining ₺189.98</span></small></div><div class="sy-o sy-tot" style="--x:0;--y:150;--s:1;--o:1;--r:0"><small><span lang="tr">Aralık toplamı</span><span lang="en">December total</span></small><b data-sy="cnt"><span lang="tr">₺639,88</span><span lang="en">₺639.88</span></b></div><div class="sy-o sy-tile" style="--x:105;--y:20;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#2fa37a">E</i><small><span lang="tr">10 Ara</span><span lang="en">Dec 10</span></small><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div><div class="sy-o sy-tile" style="--x:285;--y:20;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><small><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></small><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div><div class="sy-o sy-tile" style="--x:465;--y:20;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#378add">B</i><small><span lang="tr">25 Ara</span><span lang="en">Dec 25</span></small><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong></div></div></div></li><li class="sy-item"><div class="sy-tx"><p class="sy-n">03</p><h3><span lang="tr">Sırada ne var, bil.</span><span lang="en">Know what's next.</span></h3><p class="sy-s"><span lang="tr">Her ödeme kendi gününde. Juno, istediğin kadar önce hatırlatır.</span><span lang="en">Every payment sits on its day, and Juno reminds you as early as you like.</span></p><p class="sy-num"><span lang="tr">Bu ay ₺189,98 kaldı</span><span lang="en">₺189.98 left this month</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:0;--gr:0" aria-hidden="true"><div class="sy-o sy-cal" style="--x:50;--y:50;--s:1;--o:0.45;--r:0"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy today"><b>20</b></span><span class="dy due"><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy due"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div><div class="sy-o sy-tile" style="--x:285;--y:139;--s:0.3;--o:1;--r:0"><i class="sy-ic" style="background:#2fa37a">E</i><small><span lang="tr">10 Ara</span><span lang="en">Dec 10</span></small><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div><div class="sy-o sy-tile" style="--x:19.29;--y:271;--s:0.3;--o:1;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><small><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></small><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div><div class="sy-o sy-day" style="--x:380;--y:40;--s:1;--o:1;--r:0"><small><span lang="tr">Cuma, 25 Aralık</span><span lang="en">Friday, December 25</span></small><div class="sy-dayrow"><i class="sy-ic" style="background:#378add">B</i><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b></div><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong><span class="sy-rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span lang="tr">1 gün önce hatırlatır</span><span lang="en">Reminder 1 day before</span></span></div></div></div></li><li class="sy-item"><div class="sy-tx"><p class="sy-n">04</p><h3><span lang="tr">Zammı ilk sen gör.</span><span lang="en">Catch the price rise.</span></h3><p class="sy-s"><span lang="tr">Fiyat artınca eski ve yeni tutarı yan yana görürsün. Vazgeçersen Juno nasıl iptal edeceğini gösterir; iptali sen yaparsın.</span><span lang="en">When a price goes up you see old and new side by side. If you want out, Juno shows you how to cancel; you do the cancelling.</span></p><p class="sy-num"><span lang="tr">+%20 · +₺10,00</span><span lang="en">+20% · +₺10.00</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:1;--gr:0" aria-hidden="true"><div class="sy-o sy-pl" style="--x:40;--y:40;--s:1;--o:1;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><div class="sy-pln"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Aylık · 21 Ara itibarıyla</span><span lang="en">Monthly · from Dec 21</span></small></div><span class="sy-up"><span lang="tr">+₺10,00 · +%20</span><span lang="en">+₺10.00 · +20%</span></span><div class="sy-plp"><s><span lang="tr">₺49,99</span><span lang="en">₺49.99</span></s><svg class="sy-pls" viewBox="0 0 140 40" aria-hidden="true"><path pathLength="100" d="M3 33H62L80 7H137"/></svg><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div></div><div class="sy-o sy-how" style="--x:40;--y:215;--s:1;--o:1;--r:0"><b><span lang="tr">Nasıl iptal edilir</span><span lang="en">How to cancel</span></b><div class="sy-steps"><div><i>1</i><span lang="tr">Ritim Müzik hesabını aç</span><span lang="en">Open your Rhythm Music account</span></div><div><i>2</i><span lang="tr">Abonelik ayarlarına git</span><span lang="en">Go to subscription settings</span></div><div><i>3</i><span lang="tr">Yenilemeyi kapat</span><span lang="en">Turn renewal off</span></div></div><small><span lang="tr">Juno adımları gösterir; iptali sen yaparsın.</span><span lang="en">Juno shows the steps; you do the cancelling.</span></small></div><div class="sy-o sy-off" style="--x:40;--y:355;--s:1;--o:1;--r:0"><i class="sy-okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b><span lang="tr">Yenilemeyi kapattın</span><span lang="en">You turned renewal off</span></b><small><span lang="tr">21 Ara’ya kadar kullanabilirsin · yenilenmeyecek</span><span lang="en">Usable until Dec 21 · won’t renew</span></small></div></div></div></div></li><li class="sy-item"><div class="sy-tx"><p class="sy-n">05</p><h3><span lang="tr">Siparişler nereye gitti?</span><span lang="en">Where did the orders go?</span></h3><p class="sy-s"><span lang="tr">Yemek, market ve alışveriş siparişlerin, sipariş maillerinden kendi kategorisine ayrılır; son altı ay tek grafikte.</span><span lang="en">Your food, grocery and shopping orders are sorted from their order emails; six months in one chart.</span></p><p class="sy-num"><span lang="tr">Aralık: ₺3.840,50</span><span lang="en">December: ₺3,840.50</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:1;--gr:1" aria-hidden="true"><div class="sy-o sy-ch" style="--x:40;--y:20;--s:1;--o:1;--r:0"><div class="sy-chh"><b><span lang="tr">Son 6 ay</span><span lang="en">Last 6 months</span></b><small><span lang="tr">Sipariş maillerinden</span><span lang="en">From order emails</span></small><strong><span lang="tr">Aralık ₺3.840,50</span><span lang="en">December ₺3,840.50</span></strong></div><div class="sy-cols"><div class="sy-col dim"><div class="sy-stk"><i style="height:8.10em;background:#ed733d"></i><i style="height:6.66em;background:#299e73"></i><i style="height:3.96em;background:#7a6cf0"></i></div><em><span lang="tr">Tem</span><span lang="en">Jul</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:7.08em;background:#ed733d"></i><i style="height:5.94em;background:#299e73"></i><i style="height:3.24em;background:#7a6cf0"></i></div><em><span lang="tr">Ağu</span><span lang="en">Aug</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:8.76em;background:#ed733d"></i><i style="height:7.32em;background:#299e73"></i><i style="height:4.26em;background:#7a6cf0"></i></div><em><span lang="tr">Eyl</span><span lang="en">Sep</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:7.74em;background:#ed733d"></i><i style="height:6.36em;background:#299e73"></i><i style="height:3.60em;background:#7a6cf0"></i></div><em><span lang="tr">Eki</span><span lang="en">Oct</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:9.06em;background:#ed733d"></i><i style="height:7.74em;background:#299e73"></i><i style="height:4.68em;background:#7a6cf0"></i></div><em><span lang="tr">Kas</span><span lang="en">Nov</span></em></div><div class="sy-col"><div class="sy-stk"><i style="height:9.72em;background:#ed733d"></i><i style="height:8.43em;background:#299e73"></i><i style="height:4.89em;background:#7a6cf0"></i></div><em><span lang="tr">Ara</span><span lang="en">Dec</span></em></div></div></div><div class="sy-o sy-bin" style="--c:#ed733d;--x:40;--y:380;--s:1;--o:1;--r:0"><i></i><b><span lang="tr">Yemek</span><span lang="en">Food</span></b><strong><span lang="tr">₺1.620,40</span><span lang="en">₺1,620.40</span></strong></div><div class="sy-o sy-bin" style="--c:#299e73;--x:265;--y:380;--s:1;--o:1;--r:0"><i></i><b><span lang="tr">Market</span><span lang="en">Groceries</span></b><strong><span lang="tr">₺1.405,10</span><span lang="en">₺1,405.10</span></strong></div><div class="sy-o sy-bin" style="--c:#7a6cf0;--x:490;--y:380;--s:1;--o:1;--r:0"><i></i><b><span lang="tr">Alışveriş</span><span lang="en">Shopping</span></b><strong><span lang="tr">₺815,00</span><span lang="en">₺815.00</span></strong></div></div></div></li><li class="sy-item"><div class="sy-tx"><p class="sy-n">06</p><h3><span lang="tr">Bir bakış yeter.</span><span lang="en">One glance is enough.</span></h3><p class="sy-s"><span lang="tr">Sıradaki ödeme Ana Ekran'da, uygulamayı açmadan. Ücretsiz ve her şey cihazında.</span><span lang="en">The next payment is on your Home Screen without opening the app. Free, and everything stays on your device.</span></p><p class="sy-num"><span lang="tr">₺129,99 · 5 gün sonra</span><span lang="en">₺129.99 in 5 days</span></p></div><div class="sy-pic" aria-hidden="true"><div class="sy-cv" style="--d:1;--gr:1" aria-hidden="true"><div class="sy-o sy-w sy-ws" style="--x:47;--y:106;--s:1.2;--o:1;--r:0"><div class="sy-wb"><i class="sy-ic" style="background:#378add">B</i><em><span lang="tr">5 gün</span><span lang="en">5 days</span></em></div><div><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong><small><span lang="tr">25 Ara</span><span lang="en">Dec 25</span></small><small><span lang="tr">Sonra: Ev İnterneti · 10 Oca</span><span lang="en">Next: Home Internet · Jan 10</span></small></div></div><div class="sy-o sy-w sy-wm" style="--x:294;--y:106;--s:1.2;--o:1;--r:0"><div class="sy-wb"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</span><em><span lang="tr">Aralık</span><span lang="en">December</span></em></div><div><div class="sy-wr"><i class="sy-ic" style="background:#378add">B</i><span class="sy-wn"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün sonra</span><span lang="en">In 5 days</span></small></span><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong></div><div class="sy-wr"><i class="sy-ic" style="background:#2fa37a">E</i><span class="sy-wn"><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><small><span lang="tr">10 Oca</span><span lang="en">Jan 10</span></small></span><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div></div><div class="sy-wt"><span><span lang="tr">Bu ay</span><span lang="en">This month</span></span><strong><span lang="tr">₺579,89</span><span lang="en">₺579.89</span></strong></div></div><div class="sy-o sy-bg" style="--x:30;--y:321;--s:1;--o:1;--r:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="tr">Ücretsiz</span><span lang="en">Free</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span lang="tr">Cihazında</span><span lang="en">On your device</span></span></div></div></div></li></ol><div class="sy-run"><div class="sy-stage"><div class="sy-tx sy-l"><p class="sy-n">01</p><h3><span lang="tr">Mailinde zaten var.</span><span lang="en">Your inbox already knows.</span></h3><p class="sy-s"><span lang="tr">Juno makbuzları bulur ve ödemeye çevirir; sıradan mailler olduğu gibi kalır. Hepsi cihazında okunur.</span><span lang="en">Juno finds the receipts and turns them into payments; ordinary mail is left alone. It is all read on your device.</span></p><p class="sy-num"><span lang="tr">7 mail · 3 ödeme</span><span lang="en">7 emails · 3 payments</span></p></div><div class="sy-tx sy-c"><p class="sy-n">02</p><h3><span lang="tr">Ayın toplamı tek sayıda.</span><span lang="en">One number for the month.</span></h3><p class="sy-s"><span lang="tr">Bütün ödemeler tek bir toplamda; ne kadarı ödendi, ne kadarı kaldı, bir bakışta.</span><span lang="en">Every payment adds up to one total, split into what is paid and what is still to come.</span></p><p class="sy-num"><span lang="tr">%70 ödendi · %30 kaldı</span><span lang="en">70% paid · 30% to go</span></p></div><div class="sy-tx sy-r"><p class="sy-n">03</p><h3><span lang="tr">Sırada ne var, bil.</span><span lang="en">Know what's next.</span></h3><p class="sy-s"><span lang="tr">Her ödeme kendi gününde. Juno, istediğin kadar önce hatırlatır.</span><span lang="en">Every payment sits on its day, and Juno reminds you as early as you like.</span></p><p class="sy-num"><span lang="tr">Bu ay ₺189,98 kaldı</span><span lang="en">₺189.98 left this month</span></p></div><div class="sy-tx sy-l"><p class="sy-n">04</p><h3><span lang="tr">Zammı ilk sen gör.</span><span lang="en">Catch the price rise.</span></h3><p class="sy-s"><span lang="tr">Fiyat artınca eski ve yeni tutarı yan yana görürsün. Vazgeçersen Juno nasıl iptal edeceğini gösterir; iptali sen yaparsın.</span><span lang="en">When a price goes up you see old and new side by side. If you want out, Juno shows you how to cancel; you do the cancelling.</span></p><p class="sy-num"><span lang="tr">+%20 · +₺10,00</span><span lang="en">+20% · +₺10.00</span></p></div><div class="sy-tx sy-c"><p class="sy-n">05</p><h3><span lang="tr">Siparişler nereye gitti?</span><span lang="en">Where did the orders go?</span></h3><p class="sy-s"><span lang="tr">Yemek, market ve alışveriş siparişlerin, sipariş maillerinden kendi kategorisine ayrılır; son altı ay tek grafikte.</span><span lang="en">Your food, grocery and shopping orders are sorted from their order emails; six months in one chart.</span></p><p class="sy-num"><span lang="tr">Aralık: ₺3.840,50</span><span lang="en">December: ₺3,840.50</span></p></div><div class="sy-tx sy-r"><p class="sy-n">06</p><h3><span lang="tr">Bir bakış yeter.</span><span lang="en">One glance is enough.</span></h3><p class="sy-s"><span lang="tr">Sıradaki ödeme Ana Ekran'da, uygulamayı açmadan. Ücretsiz ve her şey cihazında.</span><span lang="en">The next payment is on your Home Screen without opening the app. Free, and everything stays on your device.</span></p><p class="sy-num"><span lang="tr">₺129,99 · 5 gün sonra</span><span lang="en">₺129.99 in 5 days</span></p></div><div class="sy-cv" style="--d:0;--gr:0" aria-hidden="true"><div class="sy-o sy-env" data-y="e0" style="--x:70;--y:100;--s:0.94;--o:0.3;--r:-2"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="sy-stamp">₺</i><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><small><span lang="tr">Fatura · ₺449,90</span><span lang="en">Bill · ₺449.90</span></small></div><div class="sy-o sy-env" data-y="e1" style="--x:265;--y:74;--s:0.94;--o:0.3;--r:8"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Haftalık Bülten</span><span lang="en">Weekly Digest</span></b><small><span lang="tr">Bu haftanın seçkileri</span><span lang="en">This week's picks</span></small></div><div class="sy-o sy-env" data-y="e2" style="--x:450;--y:112;--s:0.94;--o:0.3;--r:1"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="sy-stamp">₺</i><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Makbuz · ₺59,99</span><span lang="en">Receipt · ₺59.99</span></small></div><div class="sy-o sy-env" data-y="e3" style="--x:590;--y:230;--s:0.94;--o:0.3;--r:10"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Ekip</span><span lang="en">Team</span></b><small><span lang="tr">Toplantı notları</span><span lang="en">Meeting notes</span></small></div><div class="sy-o sy-env" data-y="e4" style="--x:100;--y:315;--s:0.94;--o:0.3;--r:9"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Fotoğraflar</span><span lang="en">Photos</span></b><small><span lang="tr">12 yeni anı</span><span lang="en">12 new memories</span></small></div><div class="sy-o sy-env" data-y="e5" style="--x:292;--y:286;--s:0.94;--o:0.3;--r:0"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="sy-stamp">₺</i><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">Makbuz · ₺129,99</span><span lang="en">Receipt · ₺129.99</span></small></div><div class="sy-o sy-env" data-y="e6" style="--x:480;--y:372;--s:0.94;--o:0.3;--r:7"><svg class="sy-flap" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 12L75 52L140 12" fill="none" stroke="#cfcaea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="tr">Etkinlik</span><span lang="en">Events</span></b><small><span lang="tr">Cumartesi daveti</span><span lang="en">Saturday invite</span></small></div><div class="sy-o sy-cal" data-y="cal" style="--x:50;--y:50;--s:0.92;--o:0;--r:0"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy"></span><span class="dy"><b>1</b></span><span class="dy"><b>2</b></span><span class="dy"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy"><b>9</b></span><span class="dy paid"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy today"><b>20</b></span><span class="dy due"><b>21</b></span><span class="dy"><b>22</b></span><span class="dy"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy due"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy"><b>30</b></span><span class="dy"><b>31</b></span><span class="dy"></span><span class="dy"></span><span class="dy"></span></div><div class="sy-o sy-band sy-bp" data-y="bp" style="--x:50;--y:345;--s:1;--o:0;--r:0"><i class="sy-bar" style="width:43.592em"><em><span lang="tr">%70</span><span lang="en">70%</span></em></i><small><span lang="tr">Ödendi ₺449,90</span><span lang="en">Paid ₺449.90</span></small></div><div class="sy-o sy-band sy-br" data-y="br" style="--x:485.92;--y:345;--s:1;--o:0;--r:0"><i class="sy-bar" style="width:18.408em"><em><span lang="tr">%30</span><span lang="en">30%</span></em></i><small><span lang="tr">Kalan ₺189,98</span><span lang="en">Remaining ₺189.98</span></small></div><div class="sy-o sy-tot" data-y="tot" style="--x:0;--y:165;--s:0.92;--o:0;--r:0"><small><span lang="tr">Aralık toplamı</span><span lang="en">December total</span></small><b data-sy="cnt"><span lang="tr">₺639,88</span><span lang="en">₺639.88</span></b></div><div class="sy-o sy-ch" data-y="ch" style="--x:40;--y:30;--s:0.96;--o:0;--r:0"><div class="sy-chh"><b><span lang="tr">Son 6 ay</span><span lang="en">Last 6 months</span></b><small><span lang="tr">Sipariş maillerinden</span><span lang="en">From order emails</span></small><strong><span lang="tr">Aralık ₺3.840,50</span><span lang="en">December ₺3,840.50</span></strong></div><div class="sy-cols"><div class="sy-col dim"><div class="sy-stk"><i style="height:8.10em;background:#ed733d"></i><i style="height:6.66em;background:#299e73"></i><i style="height:3.96em;background:#7a6cf0"></i></div><em><span lang="tr">Tem</span><span lang="en">Jul</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:7.08em;background:#ed733d"></i><i style="height:5.94em;background:#299e73"></i><i style="height:3.24em;background:#7a6cf0"></i></div><em><span lang="tr">Ağu</span><span lang="en">Aug</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:8.76em;background:#ed733d"></i><i style="height:7.32em;background:#299e73"></i><i style="height:4.26em;background:#7a6cf0"></i></div><em><span lang="tr">Eyl</span><span lang="en">Sep</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:7.74em;background:#ed733d"></i><i style="height:6.36em;background:#299e73"></i><i style="height:3.60em;background:#7a6cf0"></i></div><em><span lang="tr">Eki</span><span lang="en">Oct</span></em></div><div class="sy-col dim"><div class="sy-stk"><i style="height:9.06em;background:#ed733d"></i><i style="height:7.74em;background:#299e73"></i><i style="height:4.68em;background:#7a6cf0"></i></div><em><span lang="tr">Kas</span><span lang="en">Nov</span></em></div><div class="sy-col"><div class="sy-stk"><i style="height:9.72em;background:#ed733d"></i><i style="height:8.43em;background:#299e73"></i><i style="height:4.89em;background:#7a6cf0"></i></div><em><span lang="tr">Ara</span><span lang="en">Dec</span></em></div></div></div><div class="sy-o sy-bin" data-y="b0" style="--c:#ed733d;--x:40;--y:400;--s:0.9;--o:0;--r:0"><i></i><b><span lang="tr">Yemek</span><span lang="en">Food</span></b><strong><span lang="tr">₺1.620,40</span><span lang="en">₺1,620.40</span></strong></div><div class="sy-o sy-bin" data-y="b1" style="--c:#299e73;--x:265;--y:400;--s:0.9;--o:0;--r:0"><i></i><b><span lang="tr">Market</span><span lang="en">Groceries</span></b><strong><span lang="tr">₺1.405,10</span><span lang="en">₺1,405.10</span></strong></div><div class="sy-o sy-bin" data-y="b2" style="--c:#7a6cf0;--x:490;--y:400;--s:0.9;--o:0;--r:0"><i></i><b><span lang="tr">Alışveriş</span><span lang="en">Shopping</span></b><strong><span lang="tr">₺815,00</span><span lang="en">₺815.00</span></strong></div><div class="sy-o sy-om" data-y="o0" style="--x:90;--y:4;--s:0.9;--o:0;--r:-8"><i style="background:#ed733d"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Yemek</span><span lang="en">Food</span></small></div><div class="sy-o sy-om" data-y="o1" style="--x:330;--y:4;--s:0.9;--o:0;--r:6"><i style="background:#299e73"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Market</span><span lang="en">Groceries</span></small></div><div class="sy-o sy-om" data-y="o2" style="--x:560;--y:4;--s:0.9;--o:0;--r:-4"><i style="background:#7a6cf0"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Alışveriş</span><span lang="en">Shopping</span></small></div><div class="sy-o sy-om" data-y="o3" style="--x:210;--y:4;--s:0.9;--o:0;--r:7"><i style="background:#ed733d"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Yemek</span><span lang="en">Food</span></small></div><div class="sy-o sy-om" data-y="o4" style="--x:450;--y:4;--s:0.9;--o:0;--r:-6"><i style="background:#299e73"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Market</span><span lang="en">Groceries</span></small></div><div class="sy-o sy-om" data-y="o5" style="--x:620;--y:4;--s:0.9;--o:0;--r:5"><i style="background:#7a6cf0"></i><b><span lang="tr">Sipariş</span><span lang="en">Order</span></b><small><span lang="tr">Alışveriş</span><span lang="en">Shopping</span></small></div><div class="sy-o sy-tile" data-y="t0" style="--x:40;--y:40;--s:0.9;--o:0;--r:0"><i class="sy-ic" style="background:#2fa37a">E</i><small><span lang="tr">10 Ara</span><span lang="en">Dec 10</span></small><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div><div class="sy-o sy-tile" data-y="t1" style="--x:420;--y:52;--s:0.9;--o:0;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><small><span lang="tr">21 Ara</span><span lang="en">Dec 21</span></small><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div><div class="sy-o sy-tile" data-y="t2" style="--x:262;--y:226;--s:0.9;--o:0;--r:0"><i class="sy-ic" style="background:#378add">B</i><small><span lang="tr">25 Ara</span><span lang="en">Dec 25</span></small><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong></div><div class="sy-o sy-coin" data-y="coin" style="--x:-60;--y:260;--s:0.8;--o:0;--r:-12"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg></div><div class="sy-o sy-pill" data-y="lbl" style="--x:230;--y:420;--s:0.9;--o:0;--r:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><em><span lang="tr">Cihazında okunur</span><span lang="en">Read on your device</span></em></div><div class="sy-o sy-day" data-y="day" style="--x:298;--y:226;--s:0.2;--o:0;--r:0"><small><span lang="tr">Cuma, 25 Aralık</span><span lang="en">Friday, December 25</span></small><div class="sy-dayrow"><i class="sy-ic" style="background:#378add">B</i><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b></div><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong><span class="sy-rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span lang="tr">1 gün önce hatırlatır</span><span lang="en">Reminder 1 day before</span></span></div><div class="sy-o sy-pl" data-y="pl" style="--x:40;--y:40;--s:0.25;--o:0;--r:0"><i class="sy-ic" style="background:#d4537e">M</i><div class="sy-pln"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small><span lang="tr">Aylık · 21 Ara itibarıyla</span><span lang="en">Monthly · from Dec 21</span></small></div><span class="sy-up"><span lang="tr">+₺10,00 · +%20</span><span lang="en">+₺10.00 · +20%</span></span><div class="sy-plp"><s><span lang="tr">₺49,99</span><span lang="en">₺49.99</span></s><svg class="sy-pls" viewBox="0 0 140 40" aria-hidden="true"><path pathLength="100" d="M3 33H62L80 7H137"/></svg><strong><span lang="tr">₺59,99</span><span lang="en">₺59.99</span></strong></div></div><div class="sy-o sy-how" data-y="how" style="--x:40;--y:235;--s:1;--o:0;--r:0"><b><span lang="tr">Nasıl iptal edilir</span><span lang="en">How to cancel</span></b><div class="sy-steps"><div><i>1</i><span lang="tr">Ritim Müzik hesabını aç</span><span lang="en">Open your Rhythm Music account</span></div><div><i>2</i><span lang="tr">Abonelik ayarlarına git</span><span lang="en">Go to subscription settings</span></div><div><i>3</i><span lang="tr">Yenilemeyi kapat</span><span lang="en">Turn renewal off</span></div></div><small><span lang="tr">Juno adımları gösterir; iptali sen yaparsın.</span><span lang="en">Juno shows the steps; you do the cancelling.</span></small></div><div class="sy-o sy-off" data-y="off" style="--x:40;--y:375;--s:1;--o:0;--r:0"><i class="sy-okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b><span lang="tr">Yenilemeyi kapattın</span><span lang="en">You turned renewal off</span></b><small><span lang="tr">21 Ara’ya kadar kullanabilirsin · yenilenmeyecek</span><span lang="en">Usable until Dec 21 · won’t renew</span></small></div></div><div class="sy-o sy-w sy-ws" data-y="ws" style="--x:47;--y:121;--s:1.1;--o:0;--r:0"><div class="sy-wb"><i class="sy-ic" style="background:#378add">B</i><em><span lang="tr">5 gün</span><span lang="en">5 days</span></em></div><div><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong><small><span lang="tr">25 Ara</span><span lang="en">Dec 25</span></small><small><span lang="tr">Sonra: Ev İnterneti · 10 Oca</span><span lang="en">Next: Home Internet · Jan 10</span></small></div></div><div class="sy-o sy-w sy-wm" data-y="wm" style="--x:294;--y:121;--s:1.12;--o:0;--r:0"><div class="sy-wb"><span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>Juno</span><em><span lang="tr">Aralık</span><span lang="en">December</span></em></div><div><div class="sy-wr"><i class="sy-ic" style="background:#378add">B</i><span class="sy-wn"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün sonra</span><span lang="en">In 5 days</span></small></span><strong><span lang="tr">₺129,99</span><span lang="en">₺129.99</span></strong></div><div class="sy-wr"><i class="sy-ic" style="background:#2fa37a">E</i><span class="sy-wn"><b><span lang="tr">Ev İnterneti</span><span lang="en">Home Internet</span></b><small><span lang="tr">10 Oca</span><span lang="en">Jan 10</span></small></span><strong><span lang="tr">₺449,90</span><span lang="en">₺449.90</span></strong></div></div><div class="sy-wt"><span><span lang="tr">Bu ay</span><span lang="en">This month</span></span><strong><span lang="tr">₺579,89</span><span lang="en">₺579.89</span></strong></div></div><div class="sy-o sy-bg" data-y="bg" style="--x:30;--y:341;--s:1;--o:0;--r:0"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span lang="tr">Ücretsiz</span><span lang="en">Free</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span lang="tr">Cihazında</span><span lang="en">On your device</span></span></div></div></div><div aria-hidden="true"><div class="sy-sp"></div><div class="sy-sp"></div><div class="sy-sp"></div><div class="sy-sp"></div><div class="sy-sp"></div><div class="sy-sp"></div></div></div></div>
 </section>
 
 <section class="section" aria-labelledby="h-pillars">
@@ -1070,7 +910,7 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     <p class="sec-kicker"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></p>
     <h2 id="h-pillars"><span lang="tr">Paranı ve mailini yalnızca sen görürsün</span><span lang="en">Only you see your money and your mail</span></h2>
   </div>
-  <div class="grid g3"><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg></div><h3><span lang="tr">Mailin sende kalır</span><span lang="en">Your mail stays with you</span></h3><p><span lang="tr">Mailler yalnızca cihazında okunur. İçerikleri saklanmaz ve hiçbir sunucuya gitmez.</span><span lang="en">Mail is read only on your device. Its content is never stored and never sent to a server.</span></p></div><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3><span lang="tr">Yalnızca okur</span><span lang="en">Read-only</span></h3><p><span lang="tr">Juno mail gönderemez, silemez, değiştirmez. Şifreler cihazının Anahtar Zinciri'nde durur.</span><span lang="en">Juno never sends, deletes or changes mail. Passwords stay in your device's Keychain.</span></p></div><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3><span lang="tr">Reklam yok, takip yok</span><span lang="en">No ads, no tracking</span></h3><p><span lang="tr">Üyelik açmazsın, kimse seni izlemez. Verilerini istediğin an dışa aktarır ya da silersin.</span><span lang="en">No sign-up and nobody watching. Export or delete your data whenever you like.</span></p></div></div>
+  <div class="grid g3"><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg></div><h3><span lang="tr">Mailin sende kalır</span><span lang="en">Your mail stays with you</span></h3><p><span lang="tr">Mailler yalnızca cihazında okunur. Mailin gövdesi saklanmaz ve hiçbir sunucuya gitmez.</span><span lang="en">Mail is read only on your device. The mail body is never stored and never sent to a server.</span></p></div><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div><h3><span lang="tr">Yalnızca okur</span><span lang="en">Read-only</span></h3><p><span lang="tr">Juno mail gönderemez, silemez, değiştirmez. Şifreler cihazının Anahtar Zinciri'nde durur.</span><span lang="en">Juno never sends, deletes or changes mail. Passwords stay in your device's Keychain.</span></p></div><div class="card pillar"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C568" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3><span lang="tr">Reklam yok, takip yok</span><span lang="en">No ads, no tracking</span></h3><p><span lang="tr">Üyelik açmazsın, kimse seni izlemez. Verilerini istediğin an dışa aktarır ya da silersin.</span><span lang="en">No sign-up and nobody watching. Export or delete your data whenever you like.</span></p></div></div>
 </section>
 
 <section class="incl" aria-labelledby="h-incl">
@@ -1119,8 +959,9 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
 <script>(function(){
 var d=document.documentElement,q=function(s){return document.querySelectorAll(s)};
 d.className+=" js";
-var h=location.hash.slice(1);
-var curLang=(h==="en"||h==="tr")?h:(((navigator.language||"tr").slice(0,2)==="en")?"en":"tr");
+/* Language: old #tr / #en links first, then ?lang=, then the browser. Other hashes are section links. */
+var h=location.hash.slice(1),lq=/[?&]lang=(tr|en)(?=&|$)/.exec(location.search);
+var curLang=(h==="en"||h==="tr")?h:lq?lq[1]:(((navigator.language||"tr").slice(0,2)==="en")?"en":"tr");
 var curCurr="ALL",curMode="chart",curDev="iphone",curWid="home";
 
 /* Sample month. 1 EUR = 1.0707 USD = 55.0748 TRY (ECB-style reference rates). */
@@ -1208,56 +1049,107 @@ function setDuo(open){
   if(!duoRaf){duoLast=performance.now();duoRaf=requestAnimationFrame(duoStep)}
 }
 
-/* Craft story: scroll position -> scene variables on one sticky phone. No wheel listeners, no snapping:
-   one rAF loop reads the list's position and runs only while the section is on screen. */
-var story=document.getElementById("craft-story"),stList=null,stPh=null,stSteps=[],stOn=false,stVis=false,stRaf=0,stLast={},stOp=[];
-var mqStory=window.matchMedia?matchMedia("(min-width:900px) and (min-height:720px) and (prefers-reduced-motion:no-preference)"):null;
-if(story){stList=story.querySelector(".st-steps");stPh=story.querySelector(".st-sticky .sp");stSteps=story.querySelectorAll(".st-step")}
-function sub(p,a,b){return clamp01((p-a)/(b-a))}
-function ez(x){return x*x*(3-2*x)}
-function stRender(force){
-  if(!stOn||!stList||!stPh)return;
-  var r=stList.getBoundingClientRect(),H=r.height/6;
-  if(!H)return;
-  var t=(innerHeight*.5-r.top)/H,p=[0],k;
-  for(k=1;k<=6;k++)p[k]=clamp01((t-k+1.25)/.7);
-  var v={qm:ez(p[1]),qc:ez(sub(p[2],0,.75)),qt1:ez(sub(p[2],.3,.75)),qt2:ez(sub(p[2],.5,1)),
-    qk:ez(sub(p[3],0,.6)),qsel:ez(sub(p[3],.6,1)),
-    qsh:ez(sub(p[4],0,.4)),qpr:ez(sub(p[4],.4,.7)),qrn:ez(sub(p[4],.7,1)),
-    qsp:ez(sub(p[5],0,.45)),qsx:ez(sub(p[5],.45,1)),
-    qhs:ez(sub(p[6],0,.5)),qlk:ez(sub(p[6],.55,1))};
-  var count=force;
-  for(var n in v){
-    var x=r3(v[n]);
-    if(force||stLast[n]!==x){stPh.style.setProperty("--"+n,x);stLast[n]=x;if(n==="qc")count=true}
+/* What Juno does: one sticky stage. g (0..6) is the sum of each scene's own progress, measured from its spacer
+   (.sy-sp) against the stage's bottom edge, so scene 1 starts as the stage sticks and scene 6 ends as it leaves.
+   Objects follow keyframes from build.py (SY.objs: [id, linear, [[g,x,y,scale,opacity,rotate],...]]); only CSS
+   variables change. One rAF loop runs while the section is on screen and g keeps changing; a passive scroll
+   listener just restarts it. No wheel listeners, no snapping, so it plays the same both ways. */
+var SY={"objs":[["e0",0,[[0,70,100,0.94,0.3,-2],[0.22,40,40,1,1,-6],[0.29,40,40,1,1,-6],[0.35,40,34,0.9,0,0]]],["e1",0,[[0,265,74,0.94,0.3,8],[0.22,235,14,1,1,4],[0.5,235,14,1,1,4],[0.64,235,38,0.94,0.14,4],[0.9,235,44,0.94,0.14,4],[1,235,54,0.9,0,4]]],["e2",0,[[0,450,112,0.94,0.3,1],[0.22,420,52,1,1,-3],[0.48,420,52,1,1,-3],[0.54,420,46,0.9,0,0]]],["e3",0,[[0,590,230,0.94,0.3,10],[0.22,560,170,1,1,6],[0.5,560,170,1,1,6],[0.64,560,194,0.94,0.14,6],[0.9,560,200,0.94,0.14,6],[1,560,210,0.9,0,6]]],["e4",0,[[0,100,315,0.94,0.3,9],[0.22,70,255,1,1,5],[0.5,70,255,1,1,5],[0.64,70,279,0.94,0.14,5],[0.9,70,285,0.94,0.14,5],[1,70,295,0.9,0,5]]],["e5",0,[[0,292,286,0.94,0.3,0],[0.22,262,226,1,1,-4],[0.41,262,226,1,1,-4],[0.47,262,220,0.9,0,0]]],["e6",0,[[0,480,372,0.94,0.3,7],[0.22,450,312,1,1,3],[0.5,450,312,1,1,3],[0.64,450,336,0.94,0.14,3],[0.9,450,342,0.94,0.14,3],[1,450,352,0.9,0,3]]],["cal",0,[[1.95,50,50,0.92,0,0],[2.2,50,50,1,1,0],[2.42,50,50,1,1,0],[2.58,50,50,1,0.45,0],[3,50,50,1,0.45,0],[3.12,50,50,0.96,0,0]]],["bp",0,[[1.46,50,345,1,0,0],[1.56,50,330,1,1,0],[1.72,42,330,1,1,0],[1.95,42,330,1,1,0],[2.15,42,240,1.1,0,0]]],["br",0,[[1.46,485.92,345,1,0,0],[1.56,485.92,330,1,1,0],[1.72,493.92,330,1,1,0],[1.95,493.92,330,1,1,0],[2.15,493.92,240,1.1,0,0]]],["tot",0,[[1.06,0,165,0.92,0,0],[1.18,0,150,1,1,0],[1.95,0,150,1,1,0],[2.12,0,120,0.85,0,0]]],["ch",0,[[4.4,40,30,0.96,0,0],[4.52,40,20,1,1,0],[4.95,40,20,1,1,0],[5.1,40,0,0.96,0,0]]],["b0",0,[[4.1,40,400,0.9,0,0],[4.2,40,380,1,1,0],[4.95,40,380,1,1,0],[5.1,40,400,1,0,0]]],["b1",0,[[4.1,265,400,0.9,0,0],[4.2,265,380,1,1,0],[4.95,265,380,1,1,0],[5.1,265,400,1,0,0]]],["b2",0,[[4.1,490,400,0.9,0,0],[4.2,490,380,1,1,0],[4.95,490,380,1,1,0],[5.1,490,400,1,0,0]]],["o0",0,[[4.14,90,4,0.9,0,-8],[4.18,90,30,1,1,-8],[4.3,90,365,0.45,1,0],[4.33,90,375,0.4,0,0]]],["o1",0,[[4.19,330,4,0.9,0,6],[4.23,330,30,1,1,6],[4.35,315,365,0.45,1,0],[4.38,315,375,0.4,0,0]]],["o2",0,[[4.24,560,4,0.9,0,-4],[4.28,560,30,1,1,-4],[4.4,540,365,0.45,1,0],[4.43,540,375,0.4,0,0]]],["o3",0,[[4.29,210,4,0.9,0,7],[4.33,210,30,1,1,7],[4.45,90,365,0.45,1,0],[4.48,90,375,0.4,0,0]]],["o4",0,[[4.34,450,4,0.9,0,-6],[4.38,450,30,1,1,-6],[4.5,315,365,0.45,1,0],[4.53,315,375,0.4,0,0]]],["o5",0,[[4.39,620,4,0.9,0,5],[4.43,620,30,1,1,5],[4.55,540,365,0.45,1,0],[4.58,540,375,0.4,0,0]]],["t0",0,[[0.29,40,40,0.9,0,0],[0.36,40,40,1,1,0],[0.9,40,40,1,1,0],[1.12,105,20,1,1,0],[1.19,105,20,1,1,0],[1.24,105,20,1.08,1,0],[1.3,105,20,1,1,0],[1.95,105,20,1,1,0],[2.2,285.0,139,0.3,1,0],[3,285.0,139,0.3,1,0],[3.12,285.0,139,0.3,0,0]]],["t1",0,[[0.48,420,52,0.9,0,0],[0.55,420,52,1,1,0],[0.9,420,52,1,1,0],[1.12,285,20,1,1,0],[1.29,285,20,1,1,0],[1.34,285,20,1.08,1,0],[1.4,285,20,1,1,0],[1.95,285,20,1,1,0],[2.2,19.29,271,0.3,1,0],[3,19.29,271,0.3,1,0],[3.16,11,32,0.35,1,0],[3.22,11,32,0.35,1,0],[3.28,11,32,0.35,0,0]]],["t2",0,[[0.41,262,226,0.9,0,0],[0.48,262,226,1,1,0],[0.9,262,226,1,1,0],[1.12,465,20,1,1,0],[1.39,465,20,1,1,0],[1.44,465,20,1.08,1,0],[1.5,465,20,1,1,0],[1.95,465,20,1,1,0],[2.2,373.57,271,0.3,1,0],[2.42,373.57,271,0.3,1,0],[2.58,455,95,0.6,0,0],[5.1,250,470,1,0,0],[5.22,250,300,1,1,0],[5.4,-6,76,0.25,1,0],[5.46,-6,76,0.25,0,0]]],["coin",1,[[0.2,-60,260,0.8,0,-12],[0.25,-10,235,0.9,1,-8],[0.42,300,120,1.15,1,0],[0.58,640,40,0.95,1,8],[0.62,720,20,0.85,0,12]]],["lbl",0,[[0.5,230,420,0.9,0,0],[0.62,230,400,1,1,0],[0.9,230,400,1,1,0],[1,230,410,1,0,0]]],["day",0,[[2.42,298,226,0.2,0,0],[2.6,380,40,1,1,0],[3,380,40,1,1,0],[3.12,380,20,0.95,0,0]]],["pl",0,[[3.14,40,40,0.25,0,0],[3.32,40,40,1,1,0],[3.95,40,40,1,1,0],[4.1,40,20,1,0,0]]],["how",0,[[3.42,40,235,1,0,0],[3.56,40,215,1,1,0],[3.95,40,215,1,1,0],[4.1,40,195,1,0,0]]],["off",0,[[3.58,40,375,1,0,0],[3.72,40,355,1,1,0],[3.95,40,355,1,1,0],[4.1,40,335,1,0,0]]],["ws",0,[[5.28,47,121,1.1,0,0],[5.44,47,106,1.2,1,0]]],["wm",0,[[5.38,294,121,1.12,0,0],[5.54,294,106,1.2,1,0]]],["bg",0,[[5.5,30,341,1,0,0],[5.64,30,321,1,1,0]]]],"tracks":{"cnt":[[1.19,0],[1.24,449.9],[1.29,449.9],[1.34,509.89],[1.39,509.89],[1.44,639.88]],"d":[[3.28,0],[3.48,1]],"gr":[[4.5,0],[4.8,1]]},"sides":["r","c","l","r","c","l"]};
+var story=document.getElementById("story"),syRun=null,syStage=null,syCv=null,syTx=[],sySp=[],syObj=[],syCnt=[];
+var syOn=false,syVis=false,syRaf=0,syG=-1,syL=[],syAnchor=0,syCntV=-1,syIO=null;
+var mqStory=window.matchMedia?matchMedia("(min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference)"):null;
+if(story&&SY){
+  syRun=story.querySelector(".sy-run");syStage=story.querySelector(".sy-stage");
+  syCv=syStage?syStage.querySelector(".sy-cv"):null;
+  syTx=story.querySelectorAll(".sy-stage .sy-tx");sySp=story.querySelectorAll(".sy-sp");
+  if(syCv){
+    SY.objs.forEach(function(o){var el=syCv.querySelector('[data-y="'+o[0]+'"]');if(el)syObj.push([el,o[1],o[2]])});
+    syCnt=syCv.querySelectorAll("[data-sy='cnt']");
   }
-  if(count){
-    var s=sums("ALL");
-    stPh.querySelectorAll("[data-st='amt']").forEach(function(el){el.textContent=stLast.qc>0?s.pre+fmt((s.paid+s.rem)*stLast.qc,s.cur):"\u2014"});
-    if(force){
-      stPh.querySelectorAll("[data-st='paid']").forEach(function(el){el.textContent=s.pre+fmt(s.paid,s.cur)});
-      stPh.querySelectorAll("[data-st='rem']").forEach(function(el){el.textContent=s.pre+fmt(s.rem,s.cur)});
+}
+function ez(x){return x*x*(3-2*x)}
+function r1(x){return Math.round(x*10)/10}
+/* same interpolation as _kf_at in build.py: hold before/after, smoothstep between keys unless linear */
+function kfAt(k,g,lin){
+  var i,j,a,b,t,out=[];
+  if(g<=k[0][0])return k[0].slice(1);
+  for(i=1;i<k.length;i++){
+    if(g<=k[i][0]){
+      a=k[i-1];b=k[i];t=(g-a[0])/(b[0]-a[0]);if(!lin)t=ez(t);
+      for(j=1;j<a.length;j++)out.push(a[j]+(b[j]-a[j])*t);
+      return out;
     }
   }
-  stSteps.forEach(function(el,i){
-    var o=Math.round((1-Math.min(1,Math.abs(t-i-.5)*1.1)*.7)*100)/100;
-    if(force||stOp[i]!==o){el.style.opacity=o;stOp[i]=o}
+  return k[k.length-1].slice(1);
+}
+function syVar(el,n,v){var c=el._sy||(el._sy={});if(c[n]!==v){el.style.setProperty("--"+n,v);c[n]=v}}
+/* Canvas placement per scene: picture 58% beside the text ("l"/"r" = where the picture sits), or centred under it ("c") */
+function syLayout(){
+  var hd=document.querySelector(".top"),hh=hd?hd.offsetHeight:0,W,H,i,s,x,y,th;
+  syRun.style.setProperty("--hdr",hh+"px");
+  W=syStage.clientWidth;H=syStage.clientHeight;syAnchor=hh+8+H;syL=[];
+  for(i=0;i<6;i++){
+    if(SY.sides[i]==="c"){
+      th=syTx[i].offsetTop+syTx[i].offsetHeight+14;
+      s=Math.max(.3,Math.min(W*.92/720,(H-th-22)/460,1.35));x=(W-720*s)/2;y=th+Math.max(0,(H-th-22-460*s)/2);
+    }else{
+      s=Math.min(W*.58/720,H*.86/460,1.3);x=(SY.sides[i]==="r"?W*.42:0)+(W*.58-720*s)/2;y=(H-460*s)/2;
+    }
+    syL.push([x,y,s]);
+  }
+}
+function syProg(){
+  var g=0,i,r;
+  for(i=0;i<sySp.length;i++){r=sySp[i].getBoundingClientRect();if(r.height)g+=clamp01((syAnchor-r.top)/r.height)}
+  return Math.round(g*10000)/10000;
+}
+function syRender(g,force){
+  if(!force&&g===syG)return;
+  syG=g;
+  var b=Math.round(g),c,m,A,B,i,t,v;
+  if(b>=1&&b<=5&&Math.abs(g-b)<.1){m=ez((g-b+.1)/.2);A=syL[b-1];B=syL[b];c=[A[0]+(B[0]-A[0])*m,A[1]+(B[1]-A[1])*m,A[2]+(B[2]-A[2])*m]}
+  else c=syL[Math.max(0,Math.min(5,Math.floor(g)))];
+  syVar(syCv,"cx",r1(c[0]));syVar(syCv,"cy",r1(c[1]));syVar(syCv,"cs",r3(c[2]));
+  for(i=0;i<syTx.length;i++){
+    t=Math.min(i?ez(clamp01((g-i)/.12)):1,i<5?ez(clamp01((i+1-g)/.12)):1);
+    syVar(syTx[i],"t",r3(t));
+  }
+  syObj.forEach(function(o){
+    var p=kfAt(o[2],g,o[1]),el=o[0];
+    syVar(el,"x",r1(p[0]));syVar(el,"y",r1(p[1]));syVar(el,"s",r3(p[2]));syVar(el,"o",r3(p[3]));syVar(el,"r",r1(p[4]));
   });
+  syVar(syCv,"d",r3(kfAt(SY.tracks.d,g)[0]));
+  syVar(syCv,"gr",r3(kfAt(SY.tracks.gr,g)[0]));
+  v=Math.round(kfAt(SY.tracks.cnt,g)[0]*100)/100;
+  if(force||v!==syCntV){syCntV=v;syCnt.forEach(function(el){el.textContent=fmt(v,"TRY")})}
 }
-function stFrame(){stRaf=0;if(!stOn||!stVis)return;stRender(false);stRaf=requestAnimationFrame(stFrame)}
-function stKick(){if(stOn&&stVis&&!stRaf&&window.requestAnimationFrame)stRaf=requestAnimationFrame(stFrame)}
-function stMode(){
-  if(!story)return;
-  stOn=!!(mqStory&&mqStory.matches&&stList&&stPh);
-  story.classList.toggle("story-on",stOn);
-  if(stOn){stLast={};stOp=[];stRender(true);stKick()}
-  else{stSteps.forEach(function(el){el.style.opacity=""})}
+function syFrame(){
+  syRaf=0;
+  if(!syOn||!syVis)return;
+  var g=syProg();
+  if(g!==syG){syRender(g,false);syRaf=requestAnimationFrame(syFrame)}
 }
-if(story){
+function syKick(){if(syOn&&syVis&&!syRaf&&window.requestAnimationFrame)syRaf=requestAnimationFrame(syFrame)}
+function syRefresh(){if(syOn){syLayout();syRender(syProg(),true)}}
+/* Static sections: on small screens a short one-time reveal as each enters (only when motion is allowed) */
+function syReveal(){
+  if(syIO||reducedMotion()||!window.IntersectionObserver)return;
+  syIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("sy-pre");syIO.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  story.querySelectorAll(".sy-item").forEach(function(li){li.classList.add("sy-pre");syIO.observe(li)});
+}
+function syMode(){
+  if(!syRun)return;
+  syOn=!!(mqStory&&mqStory.matches&&syCv&&sySp.length===6&&syTx.length===6);
+  story.classList.toggle("story-on",syOn);
+  if(syOn){syRefresh();syKick()}else syReveal();
+}
+if(syRun){
   if(window.IntersectionObserver){
-    new IntersectionObserver(function(es){stVis=es[es.length-1].isIntersecting;stKick()}).observe(story);
-  }else{stVis=true}
-  if(mqStory){if(mqStory.addEventListener)mqStory.addEventListener("change",stMode);else if(mqStory.addListener)mqStory.addListener(stMode)}
+    new IntersectionObserver(function(es){syVis=es[es.length-1].isIntersecting;syKick()}).observe(story);
+  }else{syVis=true}
+  addEventListener("scroll",syKick,{passive:true});
+  addEventListener("resize",syRefresh);
+  if(mqStory){if(mqStory.addEventListener)mqStory.addEventListener("change",syMode);else if(mqStory.addListener)mqStory.addListener(syMode)}
 }
 
 function setWid(w){
@@ -1280,10 +1172,14 @@ function setLang(x){
   curLang=x;
   d.setAttribute("data-l",x);d.lang=x;
   q(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set")===x?"true":"false")});
-  q("a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href")+"#"+x});
-  if(history.replaceState){history.replaceState(null,"",location.pathname+location.search+"#"+x)}
+  q("a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href")+"?lang="+x});
+  if(history.replaceState&&window.URL){
+    var u=new URL(location.href);u.searchParams.set("lang",x);
+    if(u.hash==="#tr"||u.hash==="#en")u.hash="";
+    history.replaceState(null,"",u.pathname+u.search+u.hash);
+  }
   renderPreview();
-  stRender(true);
+  syRefresh();
 }
 
 q(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"))})});
@@ -1301,6 +1197,9 @@ setDuo(false);
 setWid("home");
 setDevice(curDev);
 setLang(curLang);
-stMode();
+syMode();
+/* Language and story mode change the page height, so bring a linked section back into place */
+var target=location.hash&&document.getElementById(location.hash.slice(1));
+if(target)target.scrollIntoView({behavior:"instant"});
 })();</script>
 </body></html>
