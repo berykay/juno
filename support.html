@@ -127,13 +127,17 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .m-top>span{min-width:0}
 .m-brand{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff;white-space:nowrap}
 .m-brand svg{width:16px;height:16px;flex-shrink:0}
-.m-amt{font-size:23px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:1px 0 1px;color:#fff;white-space:nowrap}
-.m-est{height:14px;font-size:10.5px;line-height:14px;color:rgba(255,255,255,.7);margin-bottom:6px;white-space:nowrap}
+.m-sum{display:flex;align-items:center;gap:9px;margin:3px 0 10px}
+.m-amt{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.m-est{height:14px;font-size:10.5px;line-height:14px;color:rgba(255,255,255,.7);margin-top:8px;white-space:nowrap}
 .m-est.off{visibility:hidden}
-.m-chip-slot{min-height:24px;display:flex;align-items:center;margin-bottom:7px}
-.m-chips{display:flex;gap:6px;flex-wrap:nowrap}
-.m-chip{border:0;border-radius:999px;padding:3px 9px;font:700 10.5px var(--font);cursor:pointer;background:rgba(255,255,255,.15);color:#fff;transition:background .18s,color .18s}
-.m-chip[aria-pressed="true"]{background:var(--gold);color:#12132b}
+/* The app's currency menu beside the total: a pill with a real, invisible <select> on top, so every device opens its own menu. */
+.m-cur{position:relative;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;border-radius:999px;padding:4px 9px;font:700 10.5px var(--font);background:rgba(255,255,255,.15);color:#fff;white-space:nowrap}
+.m-cur svg{width:9px;height:9px}
+.m-cur select{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);opacity:0;cursor:pointer;font-size:16px}
+.m-cur select option{color:#12132b;background:#fff}
+.m-cur:hover{background:rgba(255,255,255,.24)}
+.m-cur:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .m-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .m-tile{background:rgba(255,255,255,.11);border-radius:10px;padding:6px 8px}
 .m-tile small{display:block;font-size:9.5px;color:rgba(255,255,255,.72)}
@@ -610,28 +614,25 @@ var h=location.hash.slice(1),lq=/[?&]lang=(tr|en)(?=&|$)/.exec(location.search);
 var curLang=(h==="en"||h==="tr")?h:lq?lq[1]:(((navigator.language||"tr").slice(0,2)==="en")?"en":"tr");
 var curCurr="ALL",curMode="chart",curDev="iphone",curWid="home";
 
-/* Sample month. 1 EUR = 1.0707 USD = 55.0748 TRY (ECB-style reference rates). */
-var RATE={EUR:1,USD:1.0707,TRY:55.0748},SYM={TRY:"₺",USD:"$"};
-var ITEMS={
-  TRY:{paid:960,rem:529.9,bars:[34,62,24,84,48,68,40]},
-  USD:{paid:0,rem:20,bars:[8,8,8,72,8,8,8]},
-  ALL:{bars:[34,62,24,84,48,68,40]}
-};
+/* Sample month per language: Turkish in lira with one dollar payment, English in dollars with one euro payment.
+   [currency, paid, remaining], main currency first. 1 EUR = 1.0707 USD = 55.0748 TRY (ECB-style reference rates). */
+var RATE={EUR:1,USD:1.0707,TRY:55.0748},SYM={TRY:"₺",USD:"$",EUR:"€"};
+var SAMPLE={tr:[["TRY",960,529.9],["USD",0,20]],en:[["USD",96,52.99],["EUR",0,20]]};
+var BARS={ALL:[34,62,24,84,48,68,40],0:[34,62,24,84,48,68,40],1:[8,8,8,72,8,8,8]};
 function cv(x,from,to){return x/RATE[from]*RATE[to]}
 function fmt(x,c){return SYM[c]+x.toLocaleString(curLang==="tr"?"tr-TR":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 
 function clamp01(x){return x<0?0:x>1?1:x}
 function r3(x){return Math.round(x*1000)/1000}
-function sums(curr){
-  var base="TRY",all=(curr==="ALL"),cur=all?base:curr,paid=0,rem=0;
-  ["TRY","USD"].forEach(function(c){
-    if(all||c===curr){paid+=cv(ITEMS[c].paid,c,cur);rem+=cv(ITEMS[c].rem,c,cur)}
-  });
+/* pick: "ALL", or the index of the only currency to add up */
+function sums(pick){
+  var rows=SAMPLE[curLang],all=(pick==="ALL"),cur=rows[all?0:+pick][0],paid=0,rem=0;
+  rows.forEach(function(r,i){if(all||i===+pick){paid+=cv(r[1],r[0],cur);rem+=cv(r[2],r[0],cur)}});
   return {paid:paid,rem:rem,cur:cur,pre:all?"≈ ":""};
 }
 
 function renderPreview(){
-  var s=sums(curCurr),all=(curCurr==="ALL"),bars=ITEMS[curCurr].bars;
+  var s=sums(curCurr),all=(curCurr==="ALL"),bars=BARS[curCurr];
   q("[data-amt]").forEach(function(el){el.textContent=s.pre+fmt(s.paid+s.rem,s.cur)});
   q("[data-paid]").forEach(function(el){el.textContent=s.pre+fmt(s.paid,s.cur)});
   q("[data-rem]").forEach(function(el){el.textContent=s.pre+fmt(s.rem,s.cur)});
@@ -639,7 +640,13 @@ function renderPreview(){
   q("[data-bars]").forEach(function(wrap){
     wrap.querySelectorAll(".m-bar i").forEach(function(b,i){b.style.setProperty("--h",bars[i]||8)});
   });
-  q(".m-chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-curr")===curCurr?"true":"false")});
+  var only=curLang==="tr"?"Yalnız ":"",tail=curLang==="tr"?"":" only";
+  q("[data-curlabel]").forEach(function(el){el.textContent=all?s.cur:only+s.cur+tail});
+  q(".m-cur select").forEach(function(el){
+    el.setAttribute("aria-label",curLang==="tr"?"Toplama girenler":"Included in the total");
+    [].forEach.call(el.options,function(o){o.textContent=o.value==="ALL"?(curLang==="tr"?"Bütün ödemeler":"All payments"):only+SAMPLE[curLang][+o.value][0]+tail});
+    el.value=curCurr;
+  });
   q(".m-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-mode")===curMode?"true":"false")});
   q("[data-panel='chart']").forEach(function(p){p.hidden=(curMode!=="chart")});
   q("[data-panel='calendar']").forEach(function(p){p.hidden=(curMode!=="calendar")});
@@ -766,8 +773,8 @@ function syRender(g,force){
   });
   syVar(syCv,"d",r3(kfAt(SY.tracks.d,g)[0]));
   syVar(syCv,"gr",r3(kfAt(SY.tracks.gr,g)[0]));
-  v=Math.round(kfAt(SY.tracks.cnt,g)[0]*100)/100;
-  if(force||v!==syCntV){syCntV=v;syCnt.forEach(function(el){el.textContent=fmt(v,"TRY")})}
+  v=Math.round(kfAt(SY.tracks["cnt_"+curLang],g)[0]*100)/100;
+  if(force||v!==syCntV){syCntV=v;syCnt.forEach(function(el){el.textContent=fmt(v,SAMPLE[curLang][0][0])})}
 }
 function syFrame(){
   syRaf=0;
@@ -829,7 +836,7 @@ function setLang(x){
 }
 
 q(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"))})});
-q(".m-chip").forEach(function(c){c.addEventListener("click",function(){curCurr=c.getAttribute("data-curr");renderPreview()})});
+q(".m-cur select").forEach(function(c){c.addEventListener("change",function(){curCurr=c.value;renderPreview()})});
 q(".m-switch button").forEach(function(b){b.addEventListener("click",function(){curMode=b.getAttribute("data-mode");renderPreview()})});
 q(".plat[data-dev]").forEach(function(b){b.addEventListener("click",function(){setDevice(b.getAttribute("data-dev"))})});
 q(".duo-btn").forEach(function(b){b.addEventListener("click",function(){setDuo(duoT<.5)})});
