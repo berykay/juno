@@ -96,7 +96,7 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .plat[aria-pressed="true"]{background:rgba(242,197,104,.16);border-color:var(--gold);color:#fff;box-shadow:0 8px 22px rgba(242,197,104,.18)}
 .plat[aria-pressed="true"] svg{color:var(--gold);opacity:1}
 
-/* Interactive Hero Device Stage (iPhone / iPhone Duo / iPad / Mac / Widgets) */
+/* Interactive Hero Device Stage (iPhone / iPhone Duo / iPad / Widgets) */
 .stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:535px;min-width:0}
 .orbit-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(103,88,223,.32),transparent 68%);filter:blur(18px);pointer-events:none}
 .orbit-ring{position:absolute;width:440px;height:160px;border:1.5px solid rgba(242,197,104,.24);border-radius:50%;transform:rotate(-20deg);pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}
@@ -237,7 +237,7 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 /* iPad landscape device frame — matches real SplitRoot + 2-column regularDashboard */
 .ipad{width:720px;background:#0c0f22;border:2px solid rgba(185,176,255,.3);border-radius:26px;padding:10px;box-shadow:0 36px 80px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.14);color:#f3f2fc}
 .ipad-screen{background:#11142b;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,122px) minmax(0,1fr);min-height:392px}
-.ipad-screen>*,.mac-body>*{min-width:0}
+.ipad-screen>*{min-width:0}
 .side-nav{background:rgba(255,255,255,.035);border-right:1px solid rgba(255,255,255,.08);padding:12px 8px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
 .side-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;padding:2px 7px 10px;color:#fff}
 .side-brand svg{width:18px;height:18px}
@@ -246,19 +246,6 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .side-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75;flex-shrink:0}
 .reg-cols{padding:12px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:11px;align-items:start}
 .reg-cols>*{min-width:0}
-
-/* Mac window frame — matches real macOS SplitRoot + 2-column regularDashboard */
-/* Real dark Mac window is neutral grey; only the month card keeps midnight indigo */
-.mac{width:640px;background:#1e1e1e;border:1.5px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;box-shadow:0 36px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16);color:#f3f2fc}
-.mac-bar{display:flex;align-items:center;padding:9px 13px;background:#2a2a2a;border-bottom:1px solid rgba(255,255,255,.08)}
-.mac-bar::after{content:"";width:54px;flex-shrink:0}
-.lights{display:flex;gap:6px;width:54px;flex-shrink:0}
-.lights i{width:10.5px;height:10.5px;border-radius:50%;display:block}
-.mac-title{flex:1;min-width:0;text-align:center;font-size:11.5px;font-weight:700;color:#d6d4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mac-body{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);min-height:382px;background:#1e1e1e}
-.mac .side-nav{background:#262626;border-right:1px solid rgba(255,255,255,.07)}
-.mac .side-item.on{background:rgba(255,255,255,.12)}
-.mac .m-surf,.mac .m-viz{background:rgba(255,255,255,.05)}
 
 /* Widgets hero preview */
 /* Opaque panel: the hero orbit ring must not show through behind the widgets */
@@ -652,7 +639,7 @@ function renderPreview(){
   q("[data-panel='calendar']").forEach(function(p){p.hidden=(curMode!=="calendar")});
 }
 
-/* Scale the landscape mockups (iPad, Mac, Duo) as a whole to the pane width; never stack them. */
+/* Scale the landscape mockups (iPad, Duo) as a whole to the pane width; never stack them. */
 function fitAll(){
   q("[data-fit]").forEach(function(box){
     var inn=box.firstElementChild,w=box.clientWidth;

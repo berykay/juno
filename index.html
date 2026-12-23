@@ -96,7 +96,7 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .plat[aria-pressed="true"]{background:rgba(242,197,104,.16);border-color:var(--gold);color:#fff;box-shadow:0 8px 22px rgba(242,197,104,.18)}
 .plat[aria-pressed="true"] svg{color:var(--gold);opacity:1}
 
-/* Interactive Hero Device Stage (iPhone / iPhone Duo / iPad / Mac / Widgets) */
+/* Interactive Hero Device Stage (iPhone / iPhone Duo / iPad / Widgets) */
 .stage{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:535px;min-width:0}
 .orbit-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(103,88,223,.32),transparent 68%);filter:blur(18px);pointer-events:none}
 .orbit-ring{position:absolute;width:440px;height:160px;border:1.5px solid rgba(242,197,104,.24);border-radius:50%;transform:rotate(-20deg);pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}
@@ -237,7 +237,7 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 /* iPad landscape device frame — matches real SplitRoot + 2-column regularDashboard */
 .ipad{width:720px;background:#0c0f22;border:2px solid rgba(185,176,255,.3);border-radius:26px;padding:10px;box-shadow:0 36px 80px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.14);color:#f3f2fc}
 .ipad-screen{background:#11142b;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,122px) minmax(0,1fr);min-height:392px}
-.ipad-screen>*,.mac-body>*{min-width:0}
+.ipad-screen>*{min-width:0}
 .side-nav{background:rgba(255,255,255,.035);border-right:1px solid rgba(255,255,255,.08);padding:12px 8px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
 .side-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;padding:2px 7px 10px;color:#fff}
 .side-brand svg{width:18px;height:18px}
@@ -246,19 +246,6 @@ main.doc{max-width:740px;margin:0 auto;padding:44px 22px 80px}
 .side-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75;flex-shrink:0}
 .reg-cols{padding:12px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:11px;align-items:start}
 .reg-cols>*{min-width:0}
-
-/* Mac window frame — matches real macOS SplitRoot + 2-column regularDashboard */
-/* Real dark Mac window is neutral grey; only the month card keeps midnight indigo */
-.mac{width:640px;background:#1e1e1e;border:1.5px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;box-shadow:0 36px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16);color:#f3f2fc}
-.mac-bar{display:flex;align-items:center;padding:9px 13px;background:#2a2a2a;border-bottom:1px solid rgba(255,255,255,.08)}
-.mac-bar::after{content:"";width:54px;flex-shrink:0}
-.lights{display:flex;gap:6px;width:54px;flex-shrink:0}
-.lights i{width:10.5px;height:10.5px;border-radius:50%;display:block}
-.mac-title{flex:1;min-width:0;text-align:center;font-size:11.5px;font-weight:700;color:#d6d4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mac-body{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);min-height:382px;background:#1e1e1e}
-.mac .side-nav{background:#262626;border-right:1px solid rgba(255,255,255,.07)}
-.mac .side-item.on{background:rgba(255,255,255,.12)}
-.mac .m-surf,.mac .m-viz{background:rgba(255,255,255,.05)}
 
 /* Widgets hero preview */
 /* Opaque panel: the hero orbit ring must not show through behind the widgets */
@@ -548,7 +535,6 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     <button type="button" class="plat" data-dev="iphone" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone</button>
     <button type="button" class="plat" data-dev="duo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8.5" height="18" rx="2"/><rect x="12.5" y="3" width="8.5" height="18" rx="2"/></svg>iPhone Duo</button>
     <button type="button" class="plat" data-dev="ipad" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M18 11v2"/></svg>iPad</button>
-    <button type="button" class="plat" data-dev="mac" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19h21"/></svg>Mac</button>
     <button type="button" class="plat" data-dev="widgets" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg><span lang="tr">Widget'lar</span><span lang="en">Widgets</span></button>
   </div>
 </div>
@@ -771,74 +757,7 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
   </div>
     </div>
   </div>
-</div></div></div></div><div class="dev-pane" data-dev-pane="mac" hidden>
-<div class="fit" data-fit>
-<div class="fit-in mac" role="group" aria-label="Mac — Juno">
-  <div class="mac-bar" aria-hidden="true">
-    <div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-    <span class="mac-title">Juno — <span lang="tr">Bu ay</span><span lang="en">This month</span></span>
-  </div>
-  <div class="mac-body">
-    <aside class="side-nav" aria-hidden="true">
-    <div class="side-brand"><svg viewBox="0 0 64 64"><use href="#coin"/></svg>Juno</div>
-    <div class="side-item on"><span class="side-dot"></span><span lang="tr">Bu ay</span><span lang="en">This month</span></div>
-    <div class="side-item"><span class="side-dot"></span><span lang="tr">Ödemeler</span><span lang="en">Payments</span></div>
-    <div class="side-item"><span class="side-dot"></span><span lang="tr">Harcamalar</span><span lang="en">Spending</span></div>
-    <div class="side-item"><span class="side-dot"></span><span lang="tr">Ayarlar</span><span lang="en">Settings</span></div>  </aside>
-    <div class="reg-cols">
-      <div>
-        <div class="m-alert"><span>✦</span><span><span lang="tr">Juno Uyarısı: 1 zam · 1 biten deneme</span><span lang="en">Juno Alert: 1 hike · 1 ending trial</span></span></div>
-        <div class="m-one"><div class="m-hero">
-    <svg class="m-orb" viewBox="0 0 170 170" aria-hidden="true"><g class="m-orb-g"><ellipse cx="85" cy="85" rx="84.5" ry="32.1" fill="none" stroke="#F2C568" stroke-width="1"/></g></svg>
-    <div class="m-top">
-      <span class="m-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg><span lang="tr">Aralık 2026</span><span lang="en">December 2026</span></span>
-      <span><span lang="tr">Ay toplamı</span><span lang="en">Month total</span></span>
-    </div>
-    <div class="m-sum">
-      <div class="m-amt" data-amt><span lang="tr">≈ ₺2.518,66</span><span lang="en">≈ $170.40</span></div>
-      <span class="m-cur"><span data-curlabel><span lang="tr">TRY</span><span lang="en">USD</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-        <select aria-label="Toplama girenler"><option value="ALL">Bütün ödemeler</option><option value="0">Yalnız TRY</option><option value="1">Yalnız USD</option></select></span>
-    </div>
-    <div class="m-tiles">
-      <div class="m-tile"><small><span lang="tr">Ödendi</span><span lang="en">Paid</span></small><b data-paid><span lang="tr">≈ ₺960,00</span><span lang="en">≈ $96.00</span></b></div>
-      <div class="m-tile"><small><span lang="tr">Kalan</span><span lang="en">Remaining</span></small><b data-rem><span lang="tr">≈ ₺1.558,66</span><span lang="en">≈ $74.40</span></b></div>
-    </div>
-    <div class="m-est" data-est><span lang="tr">Tahmini toplam · günlük kurla</span><span lang="en">Estimated total · daily rates</span></div>
-  </div>
-        <div class="m-switch" role="group" aria-label="Görünüm / Display mode">
-    <button type="button" data-mode="chart" aria-pressed="true"><span lang="tr">Grafik</span><span lang="en">Chart</span></button>
-    <button type="button" data-mode="calendar" aria-pressed="false"><span lang="tr">Takvim</span><span lang="en">Calendar</span></button>
-  </div>
-        <div class="m-viz">
-    <div class="m-panel" data-panel="chart"><div class="m-bars" data-bars><div class="m-bar"><i style="--h:34"></i><span>3</span></div><div class="m-bar"><i style="--h:62"></i><span>10</span></div><div class="m-bar"><i style="--h:24"></i><span>14</span></div><div class="m-bar hi"><i style="--h:84"></i><span>18</span></div><div class="m-bar"><i style="--h:48"></i><span>21</span></div><div class="m-bar"><i style="--h:68"></i><span>25</span></div><div class="m-bar"><i style="--h:40"></i><span>30</span></div></div></div>
-    <div class="m-panel" data-panel="calendar" hidden><div class="m-cal"><span class="wd"><span lang="tr">Pt</span><span lang="en">Mo</span></span><span class="wd"><span lang="tr">Sa</span><span lang="en">Tu</span></span><span class="wd"><span lang="tr">Ça</span><span lang="en">We</span></span><span class="wd"><span lang="tr">Pe</span><span lang="en">Th</span></span><span class="wd"><span lang="tr">Cu</span><span lang="en">Fr</span></span><span class="wd"><span lang="tr">Ct</span><span lang="en">Sa</span></span><span class="wd"><span lang="tr">Pz</span><span lang="en">Su</span></span><span class="dy">7</span><span class="dy">8</span><span class="dy">9</span><span class="dy has paid">10</span><span class="dy">11</span><span class="dy">12</span><span class="dy">13</span><span class="dy has paid">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span><span class="dy has paid">18</span><span class="dy">19</span><span class="dy">20</span><span class="dy has sel">21</span><span class="dy">22</span><span class="dy">23</span><span class="dy">24</span><span class="dy has">25</span><span class="dy">26</span><span class="dy">27</span></div></div>
-  </div></div>
-      </div>
-      <div>
-        <div class="m-surf">
-    <div class="m-card-head"><span><span lang="tr">Sıradaki ödemeler</span><span lang="en">Upcoming payments</span></span><small><span lang="tr">Tüm ödemeler ›</span><span lang="en">All ›</span></small></div>
-    <div class="m-rows">
-    <div class="m-row">
-      <div class="m-ico" style="background:#d4537e">M</div>
-      <div class="m-row-mid"><b><span lang="tr">Ritim Müzik</span><span lang="en">Rhythm Music</span></b><small class="warn"><span lang="tr">▲ +%20 zam · Yarın</span><span lang="en">▲ +25% hike · Tomorrow</span></small></div>
-      <span class="m-row-amt"><span lang="tr">₺59,99</span><span lang="en">$9.99</span></span>
-    </div>
-    <div class="m-row">
-      <div class="m-ico" style="background:#378add">B</div>
-      <div class="m-row-mid"><b><span lang="tr">Bulutum Depo</span><span lang="en">Cloud Storage</span></b><small><span lang="tr">5 gün · Visa ••0001</span><span lang="en">5 days · Visa ••0001</span></small></div>
-      <span class="m-row-amt"><span lang="tr">₺129,99</span><span lang="en">$12.99</span></span>
-    </div>
-    <div class="m-row">
-      <div class="m-ico" style="background:#5546c9">Y</div>
-      <div class="m-row-mid"><b><span lang="tr">Yazı Asistanı</span><span lang="en">Writing Assistant</span></b><small><span lang="tr">Deneme bitiyor · 30 Ara</span><span lang="en">Trial ending · Dec 30</span></small></div>
-      <span class="m-row-amt"><span lang="tr">$20,00</span><span lang="en">€20.00</span></span>
-    </div>
-  </div>
-  </div>
-      </div>
-    </div>
-  </div>
-</div></div></div><div class="dev-pane" data-dev-pane="widgets" hidden>
+</div></div></div></div><div class="dev-pane" data-dev-pane="widgets" hidden>
 <div class="wid-stage" role="group" aria-label="Widgets — Juno">
   <div class="wid-switch" role="group" aria-label="Widget türü / Widget type">
     <button type="button" data-wid="home" aria-pressed="true"><span lang="tr">Ana Ekran</span><span lang="en">Home Screen</span></button>
@@ -915,7 +834,7 @@ footer p{margin:0 0 6px;color:var(--mute);font-size:14px}
     <p class="sec-kicker"><span lang="tr">Sorular</span><span lang="en">Questions</span></p>
     <h2 id="h-faq"><span lang="tr">Merak edilenler</span><span lang="en">Good to know</span></h2>
   </div>
-  <div class="faq"><details><summary><span lang="tr">Gerçekten ücretsiz mi?</span><span lang="en">Is it really free?</span></summary><p><span lang="tr">Evet. Satın alma, abonelik, reklam ve kullanım sınırı yok; bütün özellikler herkese açık.</span><span lang="en">Yes. No purchases, subscriptions, ads or usage limits; every feature is open to everyone.</span></p></details><details><summary><span lang="tr">Mail bağlamadan kullanabilir miyim?</span><span lang="en">Can I use it without connecting mail?</span></summary><p><span lang="tr">Evet. Kira, fatura veya abonelikleri elle ekleyebilirsin; hatırlatmalar ve widget'lar aynı şekilde çalışır.</span><span lang="en">Yes. Add rent, bills or subscriptions by hand; reminders and widgets work just the same.</span></p></details><details><summary><span lang="tr">Mailimin şifresini vermem gerekir mi?</span><span lang="en">Do I have to give my mail password?</span></summary><p><span lang="tr">Hayır. Outlook'ta Microsoft'un kendi giriş ekranı açılır. Gmail ve iCloud için hesabından Juno'ya özel bir şifre oluşturursun; istediğin an silebilirsin.</span><span lang="en">No. Outlook opens Microsoft's own sign-in. For Gmail and iCloud you create a separate password just for Juno, and you can delete it any time.</span></p></details><details><summary><span lang="tr">Uygulamayı açmazsam da günceller mi?</span><span lang="en">Does it update when I don't open it?</span></summary><p><span lang="tr">Bir kez açıp mailini bağladıktan sonra evet. iOS izin verdikçe, yaklaşık 6 saatte bir kontrol eder; yarım kalan bir kontrolü daha erken tamamlar ve widget'ları yeniler. Anında bildirim için maillerinin bir sunucuya gitmesi gerekirdi; bunu yapmıyoruz.</span><span lang="en">Yes, once you have opened it and connected your mail. It checks when iOS allows, about every 6 hours, finishes an interrupted check sooner, and refreshes the widgets. Instant alerts would mean sending your mail through a server, and we don't do that.</span></p></details><details><summary><span lang="tr">Pil ve internet harcar mı?</span><span lang="en">Does it use much battery or data?</span></summary><p><span lang="tr">Kontroller kısa ve seyrektir; önce yalnızca gönderen ve konuya bakar, sadece ödemeyle ilgili görünen mailleri indirir. Düşük Veri Modu'nda otomatik kontrol bekler.</span><span lang="en">Checks are short and infrequent. It looks at sender and subject first and downloads only mail that looks payment-related. Automatic checks wait in Low Data Mode.</span></p></details><details><summary><span lang="tr">Hangi cihazlarda çalışır?</span><span lang="en">Which devices does it run on?</span></summary><p><span lang="tr">iOS 17 veya üstü iPhone ve iPad, macOS 14 veya üstü Mac. Türkçe ve İngilizce.</span><span lang="en">iPhone and iPad with iOS 17 or later, and Mac with macOS 14 or later. In Turkish and English.</span></p></details></div>
+  <div class="faq"><details><summary><span lang="tr">Gerçekten ücretsiz mi?</span><span lang="en">Is it really free?</span></summary><p><span lang="tr">Evet. Satın alma, abonelik, reklam ve kullanım sınırı yok; bütün özellikler herkese açık.</span><span lang="en">Yes. No purchases, subscriptions, ads or usage limits; every feature is open to everyone.</span></p></details><details><summary><span lang="tr">Mail bağlamadan kullanabilir miyim?</span><span lang="en">Can I use it without connecting mail?</span></summary><p><span lang="tr">Evet. Kira, fatura veya abonelikleri elle ekleyebilirsin; hatırlatmalar ve widget'lar aynı şekilde çalışır.</span><span lang="en">Yes. Add rent, bills or subscriptions by hand; reminders and widgets work just the same.</span></p></details><details><summary><span lang="tr">Mailimin şifresini vermem gerekir mi?</span><span lang="en">Do I have to give my mail password?</span></summary><p><span lang="tr">Hayır. Outlook'ta Microsoft'un kendi giriş ekranı açılır. Gmail ve iCloud için hesabından Juno'ya özel bir şifre oluşturursun; istediğin an silebilirsin.</span><span lang="en">No. Outlook opens Microsoft's own sign-in. For Gmail and iCloud you create a separate password just for Juno, and you can delete it any time.</span></p></details><details><summary><span lang="tr">Uygulamayı açmazsam da günceller mi?</span><span lang="en">Does it update when I don't open it?</span></summary><p><span lang="tr">Bir kez açıp mailini bağladıktan sonra evet. iOS izin verdikçe, yaklaşık 6 saatte bir kontrol eder; yarım kalan bir kontrolü daha erken tamamlar ve widget'ları yeniler. Anında bildirim için maillerinin bir sunucuya gitmesi gerekirdi; bunu yapmıyoruz.</span><span lang="en">Yes, once you have opened it and connected your mail. It checks when iOS allows, about every 6 hours, finishes an interrupted check sooner, and refreshes the widgets. Instant alerts would mean sending your mail through a server, and we don't do that.</span></p></details><details><summary><span lang="tr">Pil ve internet harcar mı?</span><span lang="en">Does it use much battery or data?</span></summary><p><span lang="tr">Kontroller kısa ve seyrektir; önce yalnızca gönderen ve konuya bakar, sadece ödemeyle ilgili görünen mailleri indirir. Düşük Veri Modu'nda otomatik kontrol bekler.</span><span lang="en">Checks are short and infrequent. It looks at sender and subject first and downloads only mail that looks payment-related. Automatic checks wait in Low Data Mode.</span></p></details><details><summary><span lang="tr">Hangi cihazlarda çalışır?</span><span lang="en">Which devices does it run on?</span></summary><p><span lang="tr">iOS 17 veya üstü iPhone ve iPad. Türkçe ve İngilizce.</span><span lang="en">iPhone and iPad with iOS 17 or later. In Turkish and English.</span></p></details></div>
   <p class="faq-more"><span lang="tr">Başka bir sorun mu var?</span><span lang="en">Something else?</span> <a href="support.html" data-href="support.html"><span lang="tr">Destek sayfasına bak</span><span lang="en">Visit the support page</span></a></p>
 </section>
 
@@ -991,7 +910,7 @@ function renderPreview(){
   q("[data-panel='calendar']").forEach(function(p){p.hidden=(curMode!=="calendar")});
 }
 
-/* Scale the landscape mockups (iPad, Mac, Duo) as a whole to the pane width; never stack them. */
+/* Scale the landscape mockups (iPad, Duo) as a whole to the pane width; never stack them. */
 function fitAll(){
   q("[data-fit]").forEach(function(box){
     var inn=box.firstElementChild,w=box.clientWidth;
