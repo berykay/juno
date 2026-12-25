@@ -1,5 +1,5 @@
-<a href="https://berykay.github.io/juno/"><img src="og.jpg" alt="Juno: know your subscriptions, never miss a payment" width="720"></a>
+<a href="https://berykay.github.io/irida/"><img src="og.jpg" alt="Irida: know your subscriptions, never miss a payment" width="720"></a>
 
-**[berykay.github.io/juno](https://berykay.github.io/juno/)**
+**[berykay.github.io/irida](https://berykay.github.io/irida/)**
 
-The website of Juno, an iPhone app that finds your subscriptions in your mail.
+The website of Irida, an iPhone app that finds your subscriptions in your mail.
